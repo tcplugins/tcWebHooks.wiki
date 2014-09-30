@@ -1,0 +1,2 @@
+By default, the payload from tcWebHooks contains an entry called "htmlBuildStatus".
+This is an HTML message that contains some information about the build result and links back to the TeamCity server.
