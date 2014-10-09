@@ -14,7 +14,7 @@ The tcWebHooks plugin is instructed to use a proxy server for all its webhook re
 ```
 
 ### No configuration ###
-If there is no `<webhooks>` element present in the main-config.xml, no proxy will be used by the tcWebHooks plugin.
+If there is no `<webhooks>` element present in the main-config.xml, the tcWebHooks plugin will not attempt to use a proxy when issuing webhook requests.
 
 ### Minimal configuration ###
 The only required parameters on the proxy XML element are `host` and `port`. The `noproxy` child element is optional. Therefore, only the following are required.
