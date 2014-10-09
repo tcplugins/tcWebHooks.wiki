@@ -14,11 +14,11 @@ The tcWebHooks plugin is instructed to use a proxy server for all its webhook re
 
 The only required parameters on the proxy XML element are `host` and `port`. The `noproxy` child element is optional. Therefore, only the following are required.
 
-`
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <server>
       <webhooks>
         <proxy host="myproxy.mycompany.com" port="8080"/>
       </webhooks>
     </server>
-`
+```
