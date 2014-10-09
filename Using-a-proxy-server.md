@@ -1,6 +1,7 @@
 The tcWebHooks plugin is instructed to use a proxy server for all its webhook requests by adding a new element to TeamCity's main-config.xml file. For more infomation about configuring TeamCity and to find the location of where the main-config.xml file is located, please see <https://confluence.jetbrains.com/display/TCD8/TeamCity+Data+Directory>
 
 ## Typical Proxy configuration ##
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <server>
       <webhooks>
@@ -10,7 +11,7 @@ The tcWebHooks plugin is instructed to use a proxy server for all its webhook re
         </proxy>
       </webhooks>
     </server>
-
+```
 
 The only required parameters on the proxy XML element are `host` and `port`. The `noproxy` child element is optional. Therefore, only the following are required.
 
