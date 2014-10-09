@@ -18,7 +18,7 @@ For more infomation about configuring TeamCity and to find the location of where
 ```
 
 ### No configuration ###
-If there is no `<webhooks>` element present in the main-config.xml, the tcWebHooks plugin will not attempt to use a proxy when issuing webhook requests.
+If there is no `<webhooks>` element present in the main-config.xml, the tcWebHooks plugin will not attempt to use a proxy when issuing webhook requests and will expect to be able to make a direct connection to the URL configured in teh webhook.
 
 ### Minimal configuration ###
 The only required parameters on the proxy XML element are `host` and `port`. The `noproxy` child element is optional. Therefore, only the following are required.
