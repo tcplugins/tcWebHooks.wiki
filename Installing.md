@@ -3,6 +3,7 @@ tcWebhooks is packaged as a zip file in the normal TeamCity plugin format.
 
 ####Download the plugin
 Downloads are (currently) stored on the [[tcPlugins download page on Sourceforge|http://sourceforge.net/projects/tcplugins/files/tcWebHooks_plugin/tcWebHooks-beta-releases/]]
+
 Copy the downloaded zip file onto your TeamCity server. There are two ways to accomplish this:
 * Upload the plugin using the TeamCity WebUI
  - Go the Adminstration page in TeamCity, click plugins (bottom of left menu).
@@ -14,3 +15,17 @@ Copy the downloaded zip file onto your TeamCity server. There are two ways to ac
  - Remove any previous versions of the plugin by deleting the old zip file.
  - Restart your Teamcity instance to reload all plugins.
 
+####Logging
+The tcWebHooks plugins logs to teamcity's teamcity-server.log file. When the plugin starts, you should see log entries similar to the messages below.
+```
+INFO -   jetbrains.buildServer.SERVER - WebHookPayloadManager :: Starting 
+INFO -   jetbrains.buildServer.SERVER - WebHookListener :: Starting 
+INFO -   jetbrains.buildServer.SERVER - WebHookListener :: Registering 
+INFO -   jetbrains.buildServer.SERVER - WebHookProjectSettingsFactory :: Registering 
+INFO -   jetbrains.buildServer.SERVER - WebHookPayloadManager :: Registering payload nvpairs with rank of 15 
+INFO -   jetbrains.buildServer.SERVER - WebHookPayloadManager :: Registering payload json with rank of 10 
+INFO -   jetbrains.buildServer.SERVER - WebHookPayloadManager :: Registering payload tailoredjson with rank of 9 
+INFO -   jetbrains.buildServer.SERVER - WebHookPayloadManager :: Registering payload xml with rank of 8 
+INFO -   jetbrains.buildServer.SERVER - WebHookPayloadManager :: Registering payload empty with rank of 5 
+```
+You can obtain further information about tcWebHooks by enabling debug mode in log4j. Please see the TeamCity guide on how to [[adjust teamcity's logging level|https://confluence.jetbrains.com/display/TCD9/TeamCity+Server+Logs]].
