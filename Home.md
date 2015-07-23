@@ -3,6 +3,9 @@ Popular use cases are to send a message to your team's chat server, do kick off 
 
 Creating and edit Webhooks is very simple. Once the [[plugin is installed|Installing]], simply click on the "WebHooks" tab on any Build or Project page in teamcity.
 
+####View a list of all Webhooks in this project and inherited from parent projects.
+![View the list of Webhooks configured](https://netwolfuk.files.wordpress.com/2013/07/tcwebhooks-0-9alpha-projectwebhooklist.png)
+
 ####Create or Edit a Webhook
 ![Creating and Editing Webhooks is simple](https://netwolfuk.files.wordpress.com/2013/07/tcwebhooks-0-9alpha-editscreen.png)
 
