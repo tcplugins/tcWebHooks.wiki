@@ -1,7 +1,7 @@
 tcWebHooks is a plugin for TeamCity which enables sending WebHook HTTP requests to other systems.
 Popular use cases are to send a message to your team's chat server, to kick off a process on another server (eg, deployment) or to post an update to a hardware device (build lamp, etc).
 
-Creating and editing Webhooks is very simple. [[Download|http://sourceforge.net/projects/tcplugins/files/tcWebHooks_plugin/tcWebHooks-beta-releases/]] and [[install|Installing]] the plugin. Restart TeamCity and then simply click on the "WebHooks" tab on any Build or Project page in teamcity to start editing.
+Creating and editing Webhooks is very simple. [[Download|https://github.com/tcplugins/tcWebHooks/releases]] and [[install|Installing]] the plugin. Restart TeamCity and then simply click on the "WebHooks" tab on any Build or Project page in teamcity to start editing.
 
 ####View a list of all Webhooks in this project and inherited from parent projects.
 ![View the list of Webhooks configured](https://netwolfuk.files.wordpress.com/2013/07/tcwebhooks-0-9alpha-projectwebhooklist.png)
