@@ -2,7 +2,7 @@
 tcWebhooks is packaged as a zip file in the normal TeamCity plugin format.
 
 ####Download the plugin
-Recent downloads are stored on the [[GitHub| https://github.com/tcplugins/tcWebHooks/releases]]. Older releases are on the 
+Recent releases [[are on GitHub| https://github.com/tcplugins/tcWebHooks/releases]]. Older releases are on the 
 [[tcPlugins download page on Sourceforge|http://sourceforge.net/projects/tcplugins/files/tcWebHooks_plugin/tcWebHooks-beta-releases/]].
 
 Copy the downloaded zip file onto your TeamCity server. There are two ways to accomplish this:
