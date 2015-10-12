@@ -24,7 +24,7 @@ If you have followed the instructions above, you will have an application called
 
 If you have not already installed the tcWebHooks plugin in TeamCity, see the [[installing|Installing]] documentation.
 
-1. Navigate to the WebHooks tab in any project or build TeamCity. 
+1. Navigate to the WebHooks tab in any project or build in TeamCity. 
 2. Click the applicable **Edit Project webhooks** link.
 3. Create a new WebHook.
 4. Enter the URL as https://api.flowdock.com/messages?flow_token=*your_flow_token*  Use the flow token value obtained in step 4 above.
