@@ -1,4 +1,7 @@
-tcWebHooks can post messages into a new thread on Flowdock.
+tcWebHooks can post messages into a new thread on Flowdock. 
+
+>To use this integration, you must be running version 1.1 of the tcWebHooks plugin, which was still in Alpha at the time of writing.
+
 
 ### Creating an account for tcWebHooks in Flowdock
 Go to https://www.flowdock.com/oauth/applications and click the "New Application" button to create a new Developer Application account.
