@@ -23,6 +23,12 @@ If you have followed the instructions above, you will have an application called
 5. Click the **Generate Source** button.
 6. Copy the generated Flow token. You need to use this for the URL when configuring tcWebHooks.
 
+### Install Flowdock template
+Until Flowdock template is baked into a standard (Java) template, you can add it as an XML declared template.
+1. Download the [Flowdock template](https://github.com/tcplugins/tcWebHooks/blob/custom-templates/tcwebhooks-core/src/test/resources/webhook-templates-flowdock-example.xml).
+2. Rename the file to webhook-templates.xml
+3. Install the file into **.BuildServer/config/**  This is possible from the TeamCity UI by going to *teamcity_server*/admin/admin.html?item=diagnostics&tab=dataDir and uploading the file.
+
 ### Add a new WebHook to TeamCity.
 
 If you have not already installed the tcWebHooks plugin in TeamCity, see the [[installing|Installing]] documentation.
