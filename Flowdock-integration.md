@@ -1,6 +1,7 @@
 tcWebHooks can post messages into a new thread on Flowdock. 
 
-**To use this integration, you must be running version 1.1 of the tcWebHooks plugin, which was still in Alpha at the time of writing.**
+**To use this integration, you must be running version  	
+v1.1-alpha3.50.100 (or later) of the tcWebHooks plugin, which was still in Alpha at the time of writing.**
 
 
 ### Creating an account for tcWebHooks in Flowdock
