@@ -16,7 +16,7 @@ If you have followed the instructions above, you will have an application called
 1. On the developer application page click the button named **Tools** (or scroll down).
 2. Fill in the form to create a new Source.
 3. Give your source a name, something like **tcWebHooks** would be fine.
-4. Choose a Flow to post into. You probably have one called **Main**, or you can choose another if would like.
+4. Choose a Flow to post into. You probably have one called **Main**, or you can choose another if you would prefer.
 5. Click the **Generate Source** button.
 6. Copy the generated Flow token. You need to use this for the URL when configuring tcWebHooks.
 
