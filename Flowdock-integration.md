@@ -1,6 +1,6 @@
 tcWebHooks can post messages into a new thread on Flowdock. 
 
->To use this integration, you must be running version 1.1 of the tcWebHooks plugin, which was still in Alpha at the time of writing.
+**To use this integration, you must be running version 1.1 of the tcWebHooks plugin, which was still in Alpha at the time of writing.**
 
 
 ### Creating an account for tcWebHooks in Flowdock
@@ -8,7 +8,7 @@ Go to https://www.flowdock.com/oauth/applications and click the "New Application
 
 1. Enter a name for your account: Eg, **TeamCity**
 2. Enter the following OAuth Redirect URI: **urn:ietf:wg:oauth:2.0:oob**
-3. Choose a small (128x128) icon for your account. The one to the right is a good example  <img style="float: right;" src="https://raw.githubusercontent.com/tcplugins/tcWebHooks/custom-templates/tcwebhooks-core/src/docs/images/TeamCity.png">
+3. Choose a small (128x128) icon for your account. [This one is a good example](https://raw.githubusercontent.com/tcplugins/tcWebHooks/custom-templates/tcwebhooks-core/src/docs/images/TeamCity.png).
 4. Scroll to the bottom and click **Save**
 
 Your developer application account should now be created. Next, let's create a new Source
