@@ -1,7 +1,7 @@
 tcWebHooks can post messages into a new thread on Flowdock. A new thread is created for each build type and branch combination.
 
 **To use this integration, you must be running version  	
-v1.1-alpha3.50.100 (or later) of the tcWebHooks plugin, which was still in Alpha at the time of writing.**
+v1.1-alpha4.54.105 (or later) of the tcWebHooks plugin, which was still in Alpha at the time of writing.**
 
 ![Screenshot of Flowdock output from template](https://raw.githubusercontent.com/tcplugins/tcWebHooks/custom-templates/tcwebhooks-core/src/docs/screenshots/tcwebhooks-Flowdock_example_output.png)
 
@@ -24,26 +24,6 @@ If you have followed the instructions above, you will have an application called
 4. Choose a Flow to post into. You probably have one called **Main**, or you can choose another if you would prefer.
 5. Click the **Generate Source** button.
 6. Copy the generated Flow token. You need to use this for the URL when configuring tcWebHooks.
-
-### Install Flowdock template
-Until Flowdock template is baked into a standard (Java) template (planned for [version 1.1 final](https://github.com/tcplugins/tcWebHooks/milestones/v1.1)), it needs to be added as an XML declared template.
-
-1. Download the [Flowdock template](https://github.com/tcplugins/tcWebHooks/blob/custom-templates/tcwebhooks-core/src/test/resources/webhook-templates-flowdock-example.xml).
-2. Install the file into **.BuildServer/config/**  This is possible from the TeamCity UI by going to *teamcity_server*/admin/admin.html?item=diagnostics&tab=dataDir and uploading the file.
-When uploading a file in the UI, add **/config** to the end of the path, and set the file name as **webhook-templates.xml**
-3. The template should be loaded. You should see logs similar to the following in teamcity-server.log
-
-```
-INFO - ntrollers.FileBrowseController - File uploaded: /opt/TeamCity/BuildServer/config/webhook-templates.xml by 'netwolfuk' {id=1} 
-INFO -   jetbrains.buildServer.SERVER - WebHookTemplateFileChangeHandler ::Handling change to file: /opt/TeamCity/BuildServer/config/webhook-templates.xml requested by FileWatcher 
-INFO -   jetbrains.buildServer.SERVER - WebHookTemplateManager :: un-registering all XML config templates. 
-INFO -   jetbrains.buildServer.SERVER - WebHookTemplateManager :: Registering XML template flowdock with rank of 30 
-INFO -   jetbrains.buildServer.SERVER - WebHookTemplateManager :: Templates list is 4 items long. Templates are ranked in the following order.. 
-INFO -   jetbrains.buildServer.SERVER - WebHookTemplateManager :: Template Name: elasticsearch Rank: 14 
-INFO -   jetbrains.buildServer.SERVER - WebHookTemplateManager :: Template Name: slack.com Rank: 15 
-INFO -   jetbrains.buildServer.SERVER - WebHookTemplateManager :: Template Name: flowdock Rank: 30 
-INFO -   jetbrains.buildServer.SERVER - WebHookTemplateManager :: Template Name: none Rank: 500
-```
 
 ### Add a new WebHook to TeamCity.
 
