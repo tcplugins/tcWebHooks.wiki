@@ -9,7 +9,7 @@ v1.1-alpha4.54.105 (or later) of the tcWebHooks plugin, which was still in Alpha
 Go to https://www.flowdock.com/oauth/applications and click the "New Application" button to create a new Developer Application account.
 
 1. Enter a name for your account: Eg, **TeamCity**
-2. Enter the following OAuth Redirect URI: **urn:ietf:wg:oauth:2.0:oob**
+2. Check the box labelled **Shortcut application**
 3. Choose a small (128x128) icon for your account. [This one is a good example](https://raw.githubusercontent.com/tcplugins/tcWebHooks/custom-templates/tcwebhooks-core/src/docs/images/TeamCity.png).
 4. Scroll to the bottom and click **Save**
 
