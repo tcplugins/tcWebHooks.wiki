@@ -1,3 +1,6 @@
+This method is deprecated because only allows you to change the contents of the buildStatusHtml.
+It's much more useful to define a property of any name and use that.
+
 By default, the payload from tcWebHooks contains an entry called "htmlBuildStatus".
 This is an HTML message that contains some information about the build result and links back to the TeamCity server.
 
