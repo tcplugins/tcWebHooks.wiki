@@ -3,7 +3,7 @@ In the 0.9.x.x versions of the tcWebHooks plugin there are five payload formats 
 
 1. [JSON](Example-Webhook-Output---JSON)
 1. Tailored JSON 
-1. Name Value Pairs
+1. [Name Value Pairs](Example-Webhook-Output-NameValuePairs)
 1. [XML](Example-Webhook-Output---XML)
 1. None
 
