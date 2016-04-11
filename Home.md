@@ -16,4 +16,4 @@ Creating and editing Webhooks is very simple. [[Download|https://github.com/tcpl
 
 * [[Installing the tcWebHooks plugin|Installing]]
 * [[Configuring the tcWebHooks plugin to use a proxy server|Using-a-proxy-server]]
-* [[Using Custom Message Templates|Custom-Message-Templates]]
+* [[Customising-the-buildStatusHtml-Message|Customising-the-buildStatusHtml-Message]]
