@@ -16,6 +16,14 @@ Copy the downloaded zip file onto your TeamCity server. There are two ways to ac
  - Remove any previous versions of the plugin by deleting the old zip file.
  - Restart your Teamcity instance to reload all plugins.
 
+* Adding/Editing WebHooks.
+tcWebHooks adds new tabs in a number of places for viewing - and subsequently editing - Webhooks.
+
+Webhooks can be viewed by clicking the **WebHooks** tab on any Build Home page, Project Home page, or Build Result page. WebHooks also appears in the drop down list next to any build in the Project Home page.
+WebHooks are configured on a dedicated page. This page can be accessed by clicking the <string>edit project webhooks</strong> link when viewing webhooks.
+
+Any user that has Permission.VIEW_PROJECT permission on a project can see the tabs. Editing of webhooks is only possible if one's account has Permission.EDIT_PROJECT associated with that particular TeamCity Project.
+
 ####Logging
 The tcWebHooks plugins logs to teamcity's teamcity-server.log file. When the plugin starts, you should see log entries similar to the messages below.
 ```
