@@ -16,7 +16,8 @@ Copy the downloaded zip file onto your TeamCity server. There are two ways to ac
  - Remove any previous versions of the plugin by deleting the old zip file.
  - Restart your Teamcity instance to reload all plugins.
 
-* Adding/Editing WebHooks.
+
+####Adding/Editing WebHooks.
 tcWebHooks adds new tabs in a number of places for viewing - and subsequently editing - Webhooks.
 
 Webhooks can be viewed by clicking the **WebHooks** tab on any Build Home page, Project Home page, or Build Result page. WebHooks also appears in the drop down list next to any build in the Project Home page.
