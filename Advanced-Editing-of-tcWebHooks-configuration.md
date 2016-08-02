@@ -35,13 +35,14 @@ The following features must be hand-edited.
       </parameters>
       <trigger-filters>
             <filter value="${branchDisplayName}" regex="^branch-xyz$" enabled="true"/>
+            <filter value="${buildInternalTypeId}" regex="^bt\d$" enabled="true"/>
       </trigger-filters>
       <auth type="userpass" enabled="true">
        	    <auth-parameters>
-	            <param name="username" value="user1" />
+                    <param name="username" value="user1" />
                     <param name="password" value="user1pass" />
                     <param name="realm" value="TestRealm" />
-	     </auth-parameters>
+            </auth-parameters>
       </auth>
     </webhook>
   </webhooks>
