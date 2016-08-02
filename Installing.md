@@ -25,7 +25,7 @@ WebHooks are configured on a dedicated page. This page can be accessed by clicki
 
 Any user that has Permission.VIEW_PROJECT permission on a project can see the tabs. Editing of webhooks is only possible if one's account has Permission.EDIT_PROJECT associated with that particular TeamCity Project.
 
-When a WebHook edit edited in the UI, the configuration is persisted to the server and stored in the `plugin-settings.xml` file belonging to that project. The UI does not support all possible configuration settings yet. For more information about the configuration file see [[Advanced editing of webhooks configuration|webhooks-Advanced-Editing]]
+When a WebHook edit edited in the UI, the configuration is persisted to the server and stored in the `plugin-settings.xml` file belonging to that project. The UI does not support all possible configuration settings yet. For more information about the configuration file see [[Advanced editing of webhooks configuration|Advanced-Editing-of-tcWebHooks-configuration]]
 
 ####Logging
 The tcWebHooks plugins logs to teamcity's teamcity-server.log file. When the plugin starts, you should see log entries similar to the messages below.
