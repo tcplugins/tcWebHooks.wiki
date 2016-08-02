@@ -1,6 +1,6 @@
-Not all features are editable in the UI yet but can be configured by editing the project-settings.xml file.
+Not all features are editable in the UI yet but can be configured by editing the `webhooks` element within a project's `plugin-settings.xml` file.
 
-The pluggin-settingsThere is a copy of this file is located 
+The `plugin-settings.xml` file is located in `_BuildServer_/config/_Project_Name_/plugins/plugin-settings.xml` and contains all the plugins settings TeamCity wishes to store for a project. This file is managed by TeamCity and TeamCity will auto-reload it a few seconds after it is edited on disk. Changes made to webhooks in the UI will also be persisted to this file a few seconds after clicking save.
 
 The following features must be hand-edited.
 
@@ -8,4 +8,41 @@ The following features must be hand-edited.
 * trigger-filters - Filter a webhook so that it only fires if a regular expression is matched. Supports multiple filters which all must match.
 
 
-Example Configuration
+### Example Configuration
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <webhooks enabled="true">
+    <webhook url="http://localhost:58001/200" enabled="true" format="JSON">
+      <states>
+        <state type="buildStarted" enabled="true" />
+        <state type="changesLoaded" enabled="true" />
+        <state type="beforeBuildFinish" enabled="true" />
+        <state type="buildFinished" enabled="true" />
+        <state type="buildBroken" enabled="false" />
+        <state type="buildInterrupted" enabled="true" />
+        <state type="buildSuccessful" enabled="true" />
+        <state type="buildFixed" enabled="false" />
+        <state type="buildFailed" enabled="true" />
+        <state type="responsibilityChanged" enabled="true" />
+      </states>
+      <build-types enabled-for-all="true" enabled-for-subprojects="true" />
+      <parameters>
+	    <param name="color" value="red" />
+	    <param name="notify" value="1" />
+      </parameters>
+      <trigger-filters>
+            <filter value="${branchDisplayName}" regex="^branch-xyz$" enabled="true"/>
+      </trigger-filters>
+      <auth type="userpass" enabled="true">
+       	    <auth-parameters>
+	            <param name="username" value="user1" />
+                    <param name="password" value="user1pass" />
+                    <param name="realm" value="TestRealm" />
+	     </auth-parameters>
+      </auth>
+    </webhook>
+  </webhooks>
+</settings>
+```
