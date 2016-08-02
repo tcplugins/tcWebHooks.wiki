@@ -15,7 +15,7 @@ The following features must be hand-edited.
 <?xml version="1.0" encoding="UTF-8"?>
 <settings>
   <webhooks enabled="true">
-    <webhook url="http://localhost:58001/200" enabled="true" format="JSON">
+    <webhook url="http://localhost:58001/200" enabled="true" format="jsontemplate" template="elasticsearch">
       <states>
         <state type="buildStarted" enabled="true" />
         <state type="changesLoaded" enabled="true" />
