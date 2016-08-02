@@ -11,7 +11,7 @@ The following features must be hand-edited.
 
 ### Example Configuration
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <settings>
   <webhooks enabled="true">
