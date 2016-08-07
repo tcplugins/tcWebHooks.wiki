@@ -49,7 +49,10 @@ The following features must be hand-edited.
 </settings>
 ```
 
-### Example: BitBucket webhooks (using authentication)
+# Examples of webhook settings in practice
+This section lists some real-life examples of how the webhooks and their advanced settings can be used.
+
+## BitBucket webhooks (using authentication)
 BitBucket offers webhooks for submitting build results for each commit. This requires the tailoredjson format and HTTP Basic Authentication. Since their REST API doesn't return a 401 when the authentication credentials are submitted but will immediately return a 403, we also need pre-emptive authentication.
 
 Some settings aren't directly accessible from the webhook and thus need to be passed through configured parameters on the project itself. These are:
@@ -96,7 +99,7 @@ The webhook for successful builds is included below. The configuration for faile
 </settings>
 ```
 
-# Example: Send notifications on production deployments over Slack
+## Slack notifications about production deployments (using trigger filters)
 This webhook is used to notify a certain group of people when specific build configurations have run. An example is when a deployment configuration is used to deploy to your production environment, which you want to be notified of in case it ever gets triggered when it shouldn't.
 
 In this webhook, the trigger filter is configured to only launch the webhook if the branch name is `production`. Triggering this build configuration on other branches (e.g. `master` or `staging`) will not launch the webhook.
