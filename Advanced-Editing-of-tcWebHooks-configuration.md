@@ -48,3 +48,50 @@ The following features must be hand-edited.
   </webhooks>
 </settings>
 ```
+
+### Example: BitBucket webhooks (using authentication)
+BitBucket offers webhooks for submitting build results for each commit. This requires the tailoredjson format and HTTP Basic Authentication. Since their REST API doesn't return a 401 when the authentication credentials are submitted but will immediately return a 403, we also need pre-emptive authentication.
+
+Some settings aren't directly accessible from the webhook and thus need to be passed through configured parameters on the project itself. These are:
+
+ * `webhook.key` = `%system.teamcity.buildType.id%`
+ * `webhook.name` = `%system.teamcity.buildType.id%`
+ * `webhook.project` = `%system.teamcity.projectName%`
+ * `webhook.revision` = `%system.teamcity.projectName%`
+ * `webhook.url` = `https://your.teamcity.url/viewLog.html?buildNumber=%system.build.number%&tab=buildResultsDiv&buildTypeId=%system.teamcity.buildType.id%`
+
+The webhook for successful builds is included below. The configuration for failed builds has only two differences:
+ * Set `buildSuccessful` to `false`, `buildFailed` to `true`
+ * In the JSON contents, change `SUCCESSFUL` to `FAILED`
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <webhooks enabled="true">
+    <webhook url="https://api.bitbucket.org/2.0/repositories/organization/${project}/commit/${revision}/statuses/build" enabled="true" format="tailoredjson" template="none">
+      <states>
+        <state type="buildBroken" enabled="false" />
+        <state type="buildInterrupted" enabled="false" />
+        <state type="buildSuccessful" enabled="true" />
+        <state type="buildFailed" enabled="false" />
+        <state type="changesLoaded" enabled="false" />
+        <state type="buildFixed" enabled="false" />
+        <state type="buildFinished" enabled="true" />
+        <state type="buildStarted" enabled="false" />
+        <state type="responsibilityChanged" enabled="false" />
+        <state type="beforeBuildFinish" enabled="false" />
+      </states>
+      <build-types enabled-for-all="true" enabled-for-subprojects="true" />
+      <parameters>
+        <param name="body" value="{&quot;state&quot;: &quot;SUCCESSFUL&quot;, &quot;key&quot;: &quot;${key}&quot;, &quot;name&quot;: &quot;${name}&quot;, &quot;url&quot;: &quot;${url}&quot;, &quot;description&quot;: &quot;${buildStatus}&quot;}" />
+      </parameters>
+      <auth enabled="true" type="userpass" preemptive="true">
+        <auth-parameters>
+          <param name="password" value="password" />
+          <param name="username" value="organization" />
+        </auth-parameters>
+      </auth>
+    </webhook>
+  </webhooks>
+</settings>
+```
