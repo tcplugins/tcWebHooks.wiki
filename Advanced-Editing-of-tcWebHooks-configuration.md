@@ -64,7 +64,7 @@ The webhook for successful builds is included below. The configuration for faile
  * Set `buildSuccessful` to `false`, `buildFailed` to `true`
  * In the JSON contents, change `SUCCESSFUL` to `FAILED`
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <settings>
   <webhooks enabled="true">
@@ -91,6 +91,54 @@ The webhook for successful builds is included below. The configuration for faile
           <param name="username" value="organization" />
         </auth-parameters>
       </auth>
+    </webhook>
+  </webhooks>
+</settings>
+```
+
+# Example: Send notifications on production deployments over Slack
+This webhook is used to notify a certain group of people when specific build configurations have run. An example is when a deployment configuration is used to deploy to your production environment, which you want to be notified of in case it ever gets triggered when it shouldn't.
+
+In this webhook, the trigger filter is configured to only launch the webhook if the branch name is `production`. Triggering this build configuration on other branches (e.g. `master` or `staging`) will not launch the webhook.
+
+Some settings aren't directly accessible from the webhook and thus need to be passed through configured parameters on the project itself. These are:
+
+ * `webhook.branch` = `%teamcity.build.branch%`
+ * `webhook.key` = `%system.teamcity.buildType.id%`
+ * `webhook.name` = `%system.teamcity.buildType.id%`
+ * `webhook.project` = `%system.teamcity.projectName%`
+ * `webhook.revision` = `%system.teamcity.projectName%`
+ * `webhook.url` = `https://your.teamcity.url/viewLog.html?buildNumber=%system.build.number%&tab=buildResultsDiv&buildTypeId=%system.teamcity.buildType.id%`
+
+The webhook for successful builds is included below. The configuration for failed builds has only three differences:
+ * Set `buildSuccessful` to `false`, `buildFailed` to `true`
+ * In the payload JSON, change `deployment OK` to `deployment failed`
+ * In the payload JSON, change the color string `#00ff00` to `#ff0000`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <webhooks enabled="true">
+    <webhook url="https://hooks.slack.com/services/..." enabled="true" format="nvpairs" template="none">
+      <states>
+        <state type="buildBroken" enabled="false" />
+        <state type="buildInterrupted" enabled="false" />
+        <state type="buildSuccessful" enabled="true" />
+        <state type="buildFailed" enabled="false" />
+        <state type="changesLoaded" enabled="false" />
+        <state type="buildFixed" enabled="false" />
+        <state type="buildFinished" enabled="true" />
+        <state type="buildStarted" enabled="false" />
+        <state type="responsibilityChanged" enabled="false" />
+        <state type="beforeBuildFinish" enabled="false" />
+      </states>
+      <build-types enabled-for-all="true" enabled-for-subprojects="true" />
+      <parameters>
+        <param name="payload" value="{&quot;attachments&quot;: [{&quot;color&quot;: &quot;#00ff00&quot;, &quot;title&quot;: &quot;${project} (${branch}): deployment OK&quot;, &quot;fields&quot;: [{&quot;title&quot;: &quot;Config&quot;, &quot;value&quot;: &quot;${name}&quot;, &quot;short&quot;: true},{&quot;title&quot;: &quot;Build ID&quot;, &quot;value&quot;: &quot;&lt;${url}|#${buildid}&gt;&quot;, &quot;short&quot;: true},{&quot;title&quot;: &quot;Result&quot;, &quot;value&quot;: &quot;${buildStatus}&quot;, &quot;short&quot;: false},{&quot;title&quot;: &quot;Commit&quot;, &quot;value&quot;: &quot;${revision}&quot;, &quot;short&quot;: false}]}]}" />
+      </parameters>
+      <trigger-filters>
+        <filter value="${branchDisplayName}" regex="^production$" enabled="true" />
+      </trigger-filters>
     </webhook>
   </webhooks>
 </settings>
