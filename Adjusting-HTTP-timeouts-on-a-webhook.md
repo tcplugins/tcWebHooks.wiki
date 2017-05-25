@@ -1,4 +1,4 @@
-This option has been available since 0.9.154.84 and 1.1-alpha9.155.145
+This option has been available since 0.9.154.84 and 1.1-alpha10.157.147
 
 Prior to this, the timeouts were defaulting to infinity. This meant that a HTTP connection to an endpoint that never returned, would hang the build indefinitely and tie up that agent until the build was cancelled.
 
