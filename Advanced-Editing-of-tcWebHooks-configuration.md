@@ -4,8 +4,8 @@ The `plugin-settings.xml` file is located in `_BuildServer_/config/_Project_Name
 
 The following features must be hand-edited.
 
-* authentication- This is ability of tcWebHooks to provide credentials when POSTing to a webhook endpoint. Currently only tested with Basic Auth. Digest may work as well.
-* trigger-filters - Filter a webhook so that it only fires if a regular expression is matched. Supports multiple filters which all must match.
+* authentication - (since 0.9.80.83 and 1.1-alpha5.81.121) This is ability of tcWebHooks to provide credentials when POSTing to a webhook endpoint. Currently only tested with Basic Auth. Now editable in the UI (since 1.1-alpha8.140.143)
+* trigger-filters - (since 1.1-alpha7.122.138) Filter a webhook so that it only fires if a regular expression is matched. Supports multiple filters which all must match. 
 * parameters - A way to define extra parameters which get sent as part of the webhook payload. Note: It's also possible to define parameters by creating "build properties" for a build in teamcity with the prefix `webhook.`, eg: `webhook.color=red`
 
 
