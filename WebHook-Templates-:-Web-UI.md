@@ -1,0 +1,1 @@
+Location: *teamcity*`/webhooks/templates.html`
