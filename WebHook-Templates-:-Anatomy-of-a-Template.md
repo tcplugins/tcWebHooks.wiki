@@ -1,5 +1,15 @@
 ## WebHook Template Anatomy
-A WebHook Template consists of some attributes about a template and a set of build event templates which are mapped to teamcity build events.
+A WebHook Template consists of some attributes about a template and a set of build event templates which are mapped to teamcity build events. A WebHook Template can have one of five states.
+
+#### WebHook Template States
+| Name     | Description |
+| PROVIDED | This template was bundled with tcWebHooks. It will not exist in `webhook-templates.xml` |
+| OVERRIDDEN | Template was bundled, but has been modified. The modified version will exist in `webhook-templates.xml` |
+| USER_DEFINED | This template was defined by a local user. It will exist only in `webhook-templates.xml` |
+| DISABLED | Has been disabled. The disabled version will exist in `webhook-templates.xml` |
+| UNKNOWN | If tcWebHooks can't determined from whence it came (unlikely) |
+
+Any PROVIDED template can be edited. It will be copied to `webhook-templates.xml` and any changes stored there and its status will change to OVERRIDDEN.
 
 #### WebHook Template Attributes
 | Name   | Type   | Example Value     | Description | 
