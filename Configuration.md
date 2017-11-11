@@ -1,5 +1,6 @@
 # WebHook Configuration
 * [[Creating-a-WebHook]]
+* [[Enabling-Authentication]]
 
 # Advanced WebHook Configuration
 * [[Advanced-Editing-of-tcWebHooks-configuration]]
