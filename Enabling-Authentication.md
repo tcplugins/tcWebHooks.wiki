@@ -16,12 +16,12 @@ When preemptive is enabled, the Realm field is ignored and the _Authorization_ h
 The username to present. It is combined with the password then Base64 encoded and sent as the value in the _Authorization_ header.
 
 ### **Password** 
-The password to present. It is combined with the username then Base64 encoded and sent as the value in the _Authorization_ header.
+The password to present. It is combined with the username then Base64 encoded and sent as the value in the _Authorization_ header. Be aware that the password is stored in plugin-settings.xml on the server in clear text. See [issue #53](https://github.com/tcplugins/tcWebHooks/issues/53).
 
 ### **Realm** 
 The authentication realm you are expecting the endpoint point to challenge with. This setting is only effective if Preemptive is disabled. If Preemptive is disabled, then the webhook will send the request without the _Authorization_ header. If a 401 is returned requesting Basic Authenication with a Realm that matches this value, then the request is sent again with the _Authorization_ header populated.
 
 ## **Please Note** 
-Base64 is not considered at all secure. It is designed to be easily decoded. Basic Authentication should only be use on a trusted network or over HTTPS.
+Base64 is not considered at all secure and is akin to sending username and password as clear text. It is designed to be easily decoded. Basic Authentication should only be used  over HTTPS.
 
 To read more about Basic Authentication, please see the [wikipedia article](https://en.wikipedia.org/wiki/Basic_access_authentication).
