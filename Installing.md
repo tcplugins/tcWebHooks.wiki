@@ -15,10 +15,12 @@ Copy the downloaded zip file onto your TeamCity server. There are two ways to ac
  - Upload the new plugin zip file. If you have a previous version of the tcWebHooks plugin installed, you can remove it by clicking the name and choosing Delete next to the file name.
  - Restart your Teamcity instance to reload all plugins.
 
+
 * Copy the plugin to the TeamCity server.
  - Copy the zip file to the .BuildServer/plugins/ folder (directory). Unless you have overridden the default BuildServer directory, it will be $HOME/.BuildServer/plugins/
  - Remove any previous versions of the plugin by deleting the old zip file.
  - Restart your Teamcity instance to reload all plugins.
+
 
 * Fixing a JAXB jar conflict with the REST API.
 If the tcWebHooksPlugin-REST-API has been installed, there is a jar conflict with the TeamCity REST API plugin.
