@@ -1,5 +1,6 @@
 ## Legacy Webhooks
 In the 0.9.x.x versions of the tcWebHooks plugin there are five payload formats included.
+These formats are also available in the 1.1.x.x versions, but WebHook Templates may be more convenient (see below).
 
 1. [JSON](Example-Webhook-Output---JSON)
 1. Tailored JSON 
@@ -19,4 +20,4 @@ Example Templates include:
 * ElasticSearch: A template for POSTing events to the Elastic HTTP REST service.
 * Slack (in development): For posting to a Slack channel.
 
-A UI for building one's own templates has also being developed (_since , so that one can build new templates from scratch or based (or customising) an existing template.  
+A UI for building one's own templates has also being developed (_since since 1.1-alpha11.180.231_), so that one can build new templates from scratch or based on an existing template.  
