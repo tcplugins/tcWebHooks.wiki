@@ -11,7 +11,7 @@
 * [[WebHook-Templates-:-An-Introduction]]
 * [[WebHook-Templates-:-Web-UI]]
 * [[WebHook-Templates-:-Anatomy-of-a-Template]]
-* [[WebHook-Templates-:-Creating,-Reading,-Editing-&-Deleting]]
+* [[WebHook-Templates-:-Creating,-Reading,-Editing,-Deleting]]
 * [[Flowdock-integration]]
 
 # Server Level Configuration
