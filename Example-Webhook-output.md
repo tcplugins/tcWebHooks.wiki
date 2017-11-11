@@ -1,4 +1,4 @@
-
+## Legacy Webhooks
 In the 0.9.x.x versions of the tcWebHooks plugin there are five payload formats included.
 
 1. [JSON](Example-Webhook-Output---JSON)
@@ -11,11 +11,12 @@ For most of the above formats, the output simply the conversion of the Payload o
 
 There is some customisation available for adding extra properties to the payload. For more information on adding extra properties, see [Custom Payload Parameters](Custom-Payload-Parameters).
 
-In the 1.1.x.x (currently in alpha) there is a new template concept, in which the output is templated by creating a template containing a specific payload. This template can then be used by any webhook configured in TeamCity.
+## WebHook Templates
+In the 1.1.x.x (currently in alpha) there is a new [[template concept|WebHook-Templates-%3A-An-Introduction]], in which the output is templated by creating a template containing a specific payload. This template can then be used by any webhook configured in TeamCity.
 
 Example Templates include:
 * Flowdock: A template for sending JSON formatted messages to the flowdock service.
 * ElasticSearch: A template for POSTing events to the Elastic HTTP REST service.
 * Slack (in development): For posting to a Slack channel.
 
-A UI for building one's own templates is also being developed, so that one can build new templates from scratch or based (or customising) an existing template.  
+A UI for building one's own templates has also being developed (_since , so that one can build new templates from scratch or based (or customising) an existing template.  
