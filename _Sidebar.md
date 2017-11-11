@@ -1,4 +1,4 @@
 * [[Home]]
 * [[Installing]]
 * [[Configuration]]
-* [[Templates]]
+* [[Templates|WebHook-Templates-:-An-Introduction]]
