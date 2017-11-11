@@ -1,0 +1,18 @@
+![Screenshot : Authentication](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_AddWebHook_06_Authentication.png)
+
+This page explains the options on the **Authentication** section on the **Extra Config** tab (shown above).
+
+When **Username/Password Authentication (Basic Auth)** is selected as the authenication Type, the following options are shown:
+
+**Preemptive** 
+The webhook will send credentials on the first request (pre-emptively) rather than waiting for a _401 Authentication Required_ response from the server (which would include the Realm to authenticate against). 
+
+When preemptive is disabled, each WebHook request makes two requests. The first without the _Authorization_ header, which prompts the server to return 401. The HttpClient then checks that the realm returned in the response matches. If it does then a second request is sent with the _Authorization_ header populated.
+
+When preemptive is enabled, the Realm field is ignored and the _Authorization_ header is sent with the first (and only) request. This could be considered a small security risk, in that the client is sending the username and password before being requested to, but it saves having to do two requests for every webhook.
+
+**Username** is the username to present. It is combined with the password then Base64 encoded and sent as the value in the _Authorization_ header.
+**Password** is the password to present. It is combined with the username then Base64 encoded and sent as the value in the _Authorization_ header.
+**Realm** is the authentication realm you are expecting the endpoint point to challenge with. This setting is only effective if Preemptive is disabled. If Preemptive is disabled, then the webhook will send the request without the _Authorization_ header. If a 401 is returned requesting Basic Authenication with a Realm that matches this value, then the request is sent again with the _Authorization_ header populated.
+
+**Please Note**: Base64 is not considered at all secure. It is designed to be easily decoded. Basic Authentication should only be use on a trusted network or over HTTPS.
