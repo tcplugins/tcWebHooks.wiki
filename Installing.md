@@ -1,7 +1,7 @@
-#Installing
+# Installing
 tcWebhooks is packaged as a zip file in the normal TeamCity plugin format.
 
-####Download the plugin
+#### Download the plugin
 Recent releases [[are on GitHub| https://github.com/tcplugins/tcWebHooks/releases]]. Older releases are on the 
 [[tcPlugins download page on Sourceforge|http://sourceforge.net/projects/tcplugins/files/tcWebHooks_plugin/tcWebHooks-beta-releases/]].
 
@@ -17,7 +17,7 @@ Copy the downloaded zip file onto your TeamCity server. There are two ways to ac
  - Restart your Teamcity instance to reload all plugins.
 
 
-####Adding/Editing WebHooks.
+#### Adding/Editing WebHooks.
 tcWebHooks adds new tabs in a number of places for viewing - and subsequently editing - Webhooks.
 
 Webhooks can be viewed by clicking the **WebHooks** tab on any Build Home page, Project Home page, or Build Result page. WebHooks also appears in the drop down list next to any build in the Project Home page.
@@ -27,7 +27,7 @@ Any user that has Permission.VIEW_PROJECT permission on a project can see the ta
 
 When a WebHook edit edited in the UI, the configuration is persisted to the server and stored in the `plugin-settings.xml` file belonging to that project. The UI does not support all possible configuration settings yet. For more information about the configuration file see [[Advanced editing of webhooks configuration|Advanced-Editing-of-tcWebHooks-configuration]]
 
-####Logging
+#### Logging
 The tcWebHooks plugins logs to teamcity's teamcity-server.log file. When the plugin starts, you should see log entries similar to the messages below.
 ```
 INFO -   jetbrains.buildServer.SERVER - WebHookPayloadManager :: Starting 
