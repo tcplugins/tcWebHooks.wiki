@@ -2,7 +2,7 @@ _Since tcWebHooks 1.1.x.x_
 
 * [[WebHook-Templates-:-Web-UI]]
 * [[WebHook-Templates-:-Anatomy-of-a-Template]]
-* [[WebHook-Templates-:-Creating,-Reading,-Editing-&-Deleting]]
+* [[WebHook-Templates-:-Creating,-Reading,-Editing,-Deleting]]
 
 # WebHook Templates
 
