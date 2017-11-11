@@ -2,7 +2,8 @@
 
 This page explains the options on the **Authentication** section on the **Extra Config** tab (shown above).
 
-When **Username/Password Authentication (Basic Auth)** is selected as the authenication Type, the following options are shown:
+## When **Username/Password Authentication (Basic Auth)** 
+When _Username/Password Authentication (Basic Auth)_ is selected as the authenication Type, the following options are shown:
 
 ### **Preemptive** 
 The webhook will send credentials on the first request (pre-emptively) rather than waiting for a _401 Authentication Required_ response from the server (which would include the Realm to authenticate against). 
