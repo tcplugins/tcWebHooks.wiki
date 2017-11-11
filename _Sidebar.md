@@ -1,3 +1,4 @@
 * [[Home]]
 * [[Installing]]
-* Configuration
+* [[Configuration]]
+* [[Templates]]
