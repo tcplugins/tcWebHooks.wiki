@@ -12,7 +12,7 @@ For most of the above formats, the output simply the conversion of the Payload o
 There is some customisation available for adding extra properties to the payload. For more information on adding extra properties, see [Custom Payload Parameters](Custom-Payload-Parameters).
 
 ## WebHook Templates
-In the 1.1.x.x (currently in alpha) there is a new [[template concept|WebHook-Templates-%3A-An-Introduction]], in which the output is templated by creating a template containing a specific payload. This template can then be used by any webhook configured in TeamCity.
+In the 1.1.x.x (currently in alpha) there is a new [[template concept|WebHook-Templates-:-An-Introduction]], in which the output is templated by creating a template containing a specific payload. This template can then be used by any webhook configured in TeamCity.
 
 Example Templates include:
 * Flowdock: A template for sending JSON formatted messages to the flowdock service.
