@@ -2,7 +2,7 @@
 
 This page explains the options on the **Authentication** section on the **Extra Config** tab (shown above).
 
-## When **Username/Password Authentication (Basic Auth)** 
+## **Username/Password Authentication (Basic Auth)** 
 When _Username/Password Authentication (Basic Auth)_ is selected as the authenication Type, the following options are shown:
 
 ### **Preemptive** 
