@@ -12,7 +12,7 @@
 * [[WebHook-Templates-:-Creating,-Reading,-Editing-&-Deleting]]
 * [[Flowdock-integration]]
 
-# Advanced WebHook Configation
+# Advanced WebHook Configuration
 * [[Advanced-Editing-of-tcWebHooks-configuration]]
 * [[Customising-the-buildStatusHtml-Message]] - This method is not recommended. Templates are a better way to achieve this.
 * [[Custom-Payload-Parameters]] - This method is not recommended. Templates are a better way to achieve this.
