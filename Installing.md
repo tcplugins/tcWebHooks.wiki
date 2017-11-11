@@ -1,7 +1,11 @@
 # Installing
 tcWebhooks is packaged as a zip file in the normal TeamCity plugin format.
 
-#### Download the plugin
+#### Download the plugin(s)
+Since version 1.1-alpha11, there are two plugins that can be installed.
+1. tcWebHooksPlugin - main WebHooks functionality
+2. tcWebHooksPlugin-REST-API - API for editing WebHook Templates. Required for Template editing UI.
+
 Recent releases [[are on GitHub| https://github.com/tcplugins/tcWebHooks/releases]]. Older releases are on the 
 [[tcPlugins download page on Sourceforge|http://sourceforge.net/projects/tcplugins/files/tcWebHooks_plugin/tcWebHooks-beta-releases/]].
 
@@ -16,6 +20,13 @@ Copy the downloaded zip file onto your TeamCity server. There are two ways to ac
  - Remove any previous versions of the plugin by deleting the old zip file.
  - Restart your Teamcity instance to reload all plugins.
 
+* Fixing a JAXB jar conflict with the REST API.
+If the tcWebHooksPlugin-REST-API has been installed, there is a jar conflict with the TeamCity REST API plugin.
+ - After the tcWebHooksPlugin-REST-API plugin has been installed and teamcity has restarted
+ - Go to the Administration section in teamcity. 
+If the conflict is present, there will be a yellow bar at the top warning that **Editing WebHook Templates via the REST API may fail**. 
+ - Click the _More info_ link and clean the plugins. 
+ - You will then need to restart TeamCity as soon as possible. See [[Fixing-the-REST-API-Jar-Conflict]] for more details.
 
 #### Adding/Editing WebHooks.
 tcWebHooks adds new tabs in a number of places for viewing - and subsequently editing - Webhooks.
