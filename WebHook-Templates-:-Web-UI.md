@@ -1,7 +1,8 @@
 *since 1.1-alpha11.180.231*
 
 The WebUI for editing WebHook Templates is located at: *teamcity*`/webhooks/templates.html`
-**NOTE**: Using the WebUI requires that the tcWebHooks-REST-API plugin is also installed. 
+
+**NOTE: Using the WebUI requires that the [tcWebHooks-REST-API plugin](https://github.com/tcplugins/tcWebHooks/releases) is also installed**
 
 #### List of WebHook Templates
 ![WebHook Templates Listing](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_Templates_ListTemplates.png)
