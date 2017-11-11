@@ -1,7 +1,7 @@
 There are four ways to create, read, edit or delete a webhook template.
 
 From most convenient to least convenient:
-1. Use the Web UI located at `/webhooks/templates.html` 
+1. Use the [[Web UI|WebHook Templates : Web UI] located at `/webhooks/templates.html` 
    _since 1.1-alpha11.180.231_ (requires tcWebHooks-REST-API plugin installed).
 2. Use the REST API located at `/app/rest/webhooks/templates`
    _since 1.1-alpha11.180.231_ (requires tcWebHooks-REST-API plugin installed).
