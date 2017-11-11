@@ -3,10 +3,10 @@
 * [[Enabling-Authentication]]
 
 # Advanced WebHook Configuration
+* [[Custom-Payload-Parameters]]
 * [[Applying-Filtering-Criteria-To-WebHook-Execution]]
 * [[Advanced-Editing-of-tcWebHooks-configuration]]
 * [[Customising-the-buildStatusHtml-Message]] - This method is not recommended. Templates are a better way to achieve this.
-* [[Custom-Payload-Parameters]] - This method is not recommended. Templates are a better way to achieve this.
 
 # Adding/Editing Templates
 * [[WebHook-Templates-:-An-Introduction]]
