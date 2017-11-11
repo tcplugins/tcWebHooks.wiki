@@ -13,6 +13,7 @@ Here is an example which would allow the webhook to be POST'd if **both** _branc
 	  </trigger-filters>
 ```
 
+### Full String and Substring matching
 The value can be any string, but it's most useful to match against a webhook variable.
 The regex is applied to the whole string (so the `^` and `$` in the above example are superflous).
 This means that if one wants to match on a substring, the regex should include some sort of wildcard match.
