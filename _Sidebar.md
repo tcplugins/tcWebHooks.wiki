@@ -3,4 +3,4 @@
 * [[Configuration]]
 * [[Templates|WebHook-Templates-:-An-Introduction]]
 * [[Example Webhook output]]
-* [[WebHooks-REST-API]]
+* [[WebHooks REST API]]
