@@ -38,7 +38,7 @@ A WebHook Template consists of some attributes about a template and a set of bui
 The above information is covered in more detail below.
 
 ## WebHook Template structure as XML
-It may be easier to see the structure as XML.
+It may be easier to see the structure as XML. This is how the templates are stored in `webhook-templates.xml`
 
 ```xml
 <webhook-template id="test01" enabled="true" rank="1" format="jsonTemplate">
@@ -76,7 +76,6 @@ It may be easier to see the structure as XML.
           <state type="buildFailed" enabled="true"/>
           <state type="buildFixed" enabled="true"/>
           <state type="buildBroken" enabled="true"/>
-
         </states>
       </template>
     </templates>
