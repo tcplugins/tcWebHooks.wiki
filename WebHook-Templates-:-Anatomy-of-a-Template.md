@@ -42,7 +42,11 @@ It may be easier to see the structure as XML.
 
 ```xml
 <webhook-template id="test01" enabled="true" rank="1" format="jsonTemplate">
-    <default-template use-for-branch-template="false">{ "buildFullName" : "${buildFullName}" }</default-template>
+    <default-template use-for-branch-template="false">
+    {
+     "buildFullName" : "${buildFullName}" 
+    }
+    </default-template>
     <default-branch-template>
     {
      "buildFullName" : "${buildFullName}",
