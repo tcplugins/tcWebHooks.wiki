@@ -2,12 +2,6 @@
 
 The WebUI for editing WebHook Templates is located at: *teamcity*`/webhooks/templates.html`
 
-<div class="alert tip">
-
-<p><strong>Tip:</strong> To preserve your formatting within a list, make sure to indent non-fenced code blocks by eight spaces.</p>
-
-</div>
-
 **NOTE: Using the WebUI requires that the [tcWebHooks-REST-API plugin](https://github.com/tcplugins/tcWebHooks/releases) is also installed**
 
 #### List of WebHook Templates
