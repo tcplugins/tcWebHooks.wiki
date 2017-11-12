@@ -1,7 +1,7 @@
 ## WebHook Template Anatomy
 A WebHook Template consists of some attributes about a template and a set of build event templates which are mapped to teamcity build events. 
 
-## WebHook Template high level structure
+## WebHook Template structure as tree
 * id - used to link from webhook to template
 * description - shown in UI
 * enabled - future usage
@@ -36,6 +36,49 @@ A WebHook Template consists of some attributes about a template and a set of bui
       * _other states_
 
 The above information is covered in more detail below.
+
+## WebHook Template structure as XML
+It may be easier to see the structure as XML.
+
+```xml
+<webhook-template id="test01" enabled="true" rank="1" format="jsonTemplate">
+    <default-template use-for-branch-template="false">{ "buildFullName" : "${buildFullName}" }</default-template>
+    <default-branch-template>
+    {
+     "buildFullName" : "${buildFullName}",
+     "branch_display_name": "${branchDisplayName}"
+    }
+    </default-branch-template>
+    <template-description>A Test Template</template-description>
+    <template-tool-tip>A tempalte for Testing on 9.1.7</template-tool-tip>
+    <preferred-date-format/>
+    <templates max-id="0">
+      <template id="0">
+        <template-text use-for-branch-template="false">
+        {
+         "buildFullName" : "${buildFullName}",
+         "build_finish_time": "${currentTime}"
+         }
+        </template-text>
+        <branch-template-text>
+        {
+         "buildFullName" : "${buildFullName}",
+         "branch_display_name": "${branchDisplayName}",
+         "build_finish_time": "${currentTime}"
+         }
+        </branch-template-text>
+        <states>
+          <state type="buildSuccessful" enabled="true"/>
+          <state type="buildFailed" enabled="true"/>
+          <state type="buildFixed" enabled="true"/>
+          <state type="buildBroken" enabled="true"/>
+
+        </states>
+      </template>
+    </templates>
+</webhook-template>
+```
+
 
 ## WebHook Template Detail
 #### WebHook Template Statuses
