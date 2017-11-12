@@ -13,6 +13,7 @@ When the tcWebHooksPlugin-REST-API is first installed, there is a jar conflict w
 If the conflict is present, there will be a yellow bar at the top warning that **Editing WebHook Templates via the REST API may fail**. 
  - Click the _More info_ link and clean the plugins. 
  - You will then need to restart TeamCity as soon as possible. See [[Fixing-the-REST-API-Jar-Conflict]] for more details.
+
 This process needs to be repeated after each TeamCity upgrade. TeamCity 2017.2 has introduced a way to restart TeamCity from the Adminstration pages, so this process is relatively simple now.
 
 #### Docs coming soon
