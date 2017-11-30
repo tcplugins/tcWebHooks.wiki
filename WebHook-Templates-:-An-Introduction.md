@@ -50,7 +50,7 @@ This is a message for success:
 }
 ```
 Again, a fairly specific message, and one that would only apply to a webhook configured to notify for successful events.
-To implement this in a classic webhook, would require creating two webhooks. One for failure, and one for success. Then each of these would require the payload encoded to XML and manually added to the webhook configuration, - if using TailoredJSON - a build property created for both message types.
+To implement this in a classic webhook, would require creating two webhooks. One for failure, and one for success. Then each of these would require the payload encoded to XML and manually added to the webhook configuration, or - if using TailoredJSON - a build property created for both message types.
 
 If you wanted to implement the other build events as well (Build Started, Build Fixed, Build Interrupted, Build Responsibility Changed, Build Almost Completed, Changes Loaded, Build Broken) and provide specific payloads for each build event, it would require creating a further seven webhooks. Each of which would need to be manually edited to add the required payload. This quickly becomes cumbersome to create and manage.
 
