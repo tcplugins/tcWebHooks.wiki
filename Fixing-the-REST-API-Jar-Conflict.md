@@ -12,9 +12,9 @@ It's advisable to run the clean tool and then restart TeamCity immediately after
 
 ## Manual Intervention
 On Windows, in certain configurations, it is not possible to remove the jars from the `.unpacked` folder because Windows has the files open and locked. In that case, please do the following:
-1. Copy the *Unpacked Location* location from the WebHook REST API Admin page.
+1. Copy the *Unpacked Location* from the WebHook REST API Admin page.
 1. Open a Windows Explorer window on the server at that location.
 1. Navigate into the "server" sub folder.
 1. Stop the TeamCity service using Windows Services (or however you control the TeamCity process on Windows)
-1. Delete the two files jaxb jar files. The should delete OK because TeamCity no longer has them open.
+1. Delete the two files jaxb jar files. They should delete OK because TeamCity no longer has them open.
 1. Start the TeamCity service again using Windows Services.
