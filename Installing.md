@@ -39,7 +39,7 @@ WebHooks are configured on a dedicated page. This page can be accessed by clicki
 
 Any user that has Permission.VIEW_PROJECT permission on a project can see the tabs. Editing of webhooks is only possible if one's account has Permission.EDIT_PROJECT associated with that particular TeamCity Project.
 
-When a WebHook edit edited in the UI, the configuration is persisted to the server and stored in the `plugin-settings.xml` file belonging to that project. The UI does not support all possible configuration settings yet. For more information about the configuration file see [[Advanced editing of webhooks configuration|Advanced-Editing-of-tcWebHooks-configuration]]
+When a WebHook is edited in the UI, the configuration is persisted to the server and stored in the `plugin-settings.xml` file belonging to that project. The UI does not support all possible configuration settings yet. For more information about the configuration file see [[Advanced editing of webhooks configuration|Advanced-Editing-of-tcWebHooks-configuration]]
 
 #### Logging and History
 The tcWebHooks plugins logs to teamcity's teamcity-server.log file. When the plugin starts, you should see log entries similar to the messages below.
@@ -56,4 +56,4 @@ INFO -   jetbrains.buildServer.SERVER - WebHookPayloadManager :: Registering pay
 ```
 You can obtain further information about tcWebHooks by enabling debug mode in log4j. Please see the TeamCity guide on how to [[adjust teamcity's logging level|https://confluence.jetbrains.com/display/TCD9/TeamCity+Server+Logs]].
 
-Since 1.1alpha14, one can see recent error results of a webhook execution from the WebHooks tab on the TeamCity admin, or more history on the `/webhooks/history?view=all` page (linked to from the Admin section).
+Since 1.1alpha14, one can see recent error results of a webhook execution from the WebHooks tab on the TeamCity admin, or more history on the `/webhooks/history.html?view=all` page (linked to from the Admin section).
