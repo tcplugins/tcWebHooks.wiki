@@ -1,6 +1,6 @@
 tcWebhooks support two forms of Authentication.
-1. Username/Password Authentication (Basic Auth)
-2. Bearer Token Authentication (Bearer) _Since 1.1 alpha16_
+1. Username/Password Authentication (Basic Auth) _Since 0.9.80.83 and 1.1-alpha5.81.121)
+2. Bearer Token Authentication (Bearer) _Since 1.1-alpha16_
 
 This page explains the options on the **Authentication** section on the **Extra Config** tab (shown below for Basic Authentication).
 
