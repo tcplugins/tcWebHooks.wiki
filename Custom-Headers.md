@@ -9,4 +9,4 @@ An example configuration:
       </headers>
 
 
-Note: if you simple want to add a Basic Auth or Bearer auth header, it is easier to just configure one in the UI inside the *Extra Config* tab when editing or creating a webhook.
+Note: if you simple want to add a Basic Auth or Bearer auth header, it is easier to just configure [Authentication](Enabling-Authentication) in the UI inside the *Extra Config* tab when editing or creating a webhook.
