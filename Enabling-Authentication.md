@@ -1,6 +1,6 @@
 ![Screenshot : Authentication](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_AddWebHook_06_Authentication.png)
 
-This page explains the options on the **Authentication** section on the **Extra Config** tab (shown above).
+This page explains the options on the **Authentication** section on the **Extra Config** tab (shown above for Basic Authentication).
 
 ## **Username/Password Authentication (Basic Auth)** 
 When _Username/Password Authentication (Basic Auth)_ is selected as the authentication Type, the following options are shown:
@@ -21,7 +21,7 @@ The password to present. It is combined with the username then Base64 encoded an
 ### **Realm** 
 The authentication realm you are expecting the endpoint point to challenge with. This setting is only effective if Preemptive is disabled. If Preemptive is disabled, then the webhook will send the request without the _Authorization_ header. If a 401 is returned requesting Basic Authenication with a Realm that matches this value, then the request is sent again with the _Authorization_ header populated.
 
-## **Please Note** 
+### **Please Note** 
 Base64 is not considered at all secure and is akin to sending username and password as clear text. It is designed to be easily decoded. Basic Authentication should only be used  over HTTPS.
 
 To read more about Basic Authentication, please see the [wikipedia article](https://en.wikipedia.org/wiki/Basic_access_authentication).
@@ -36,7 +36,8 @@ When preemptive is disabled, each WebHook request makes two requests. The first 
 
 When preemptive is enabled, the Realm field is ignored and the _Authorization_ header is sent with the first (and only) request. This could be considered a small security risk, in that the client is sending the token  before being requested to, but it saves having to do two requests for every webhook.
 
-*Note*: Preemptive must be enabled for Bearer authentication to work with Atlassion Stride. This is because the 401 response from Stride does not include the `WWW-Authenticate: Bearer` header, which tells HttpClient to use the Bearer authentication scheme to resolve the credentials.
+### **Please Note** 
+Preemptive must be enabled for Bearer authentication to work with Atlassion Stride. This is because the 401 response from Stride does not include the `WWW-Authenticate: Bearer` header, which tells HttpClient to use the Bearer authentication scheme to resolve the credentials.
 
 ### **Bearer Token**
 The token to present to the server. It is sent as the value in the _Authorization_ header. eg `Authorization: Bearer my_token`
