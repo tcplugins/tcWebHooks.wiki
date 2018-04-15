@@ -7,7 +7,7 @@ Since version 1.1-alpha11, there are two plugins that can be installed.
 2. tcWebHooksPlugin-REST-API - API for editing WebHook Templates. Required for Template editing UI.
 
 Recent releases [[are on GitHub| https://github.com/tcplugins/tcWebHooks/releases]]. Older releases are on the 
-[[tcPlugins download page on Sourceforge|http://sourceforge.net/projects/tcplugins/files/tcWebHooks_plugin/tcWebHooks-beta-releases/]].
+tcPlugins download page on Sourceforge.
 
 #### Copy the downloaded zip file(s) onto your TeamCity server. 
 There are two ways to accomplish this:
