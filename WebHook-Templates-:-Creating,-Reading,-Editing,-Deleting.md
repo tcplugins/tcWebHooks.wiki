@@ -8,3 +8,4 @@ From most convenient to least convenient:
 3. Edit the `webhook-templates.xml` file stored in `BuildServer/config/` using the TeamCity admin GUI.
 4. Edit the `webhook-templates.xml` file stored in `BuildServer/config/` using a text editor.
  
+More information about the `webhook-templates.xml` file is on [[its own page|WebHook-Templates-:-webhook-templates-xml]]
