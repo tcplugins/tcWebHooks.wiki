@@ -16,7 +16,7 @@ Here is a very simple example of the `webhook-templates.xml` file. It is simply 
     <webhook-template id="a-test-template" enabled="true" rank="100" format="jsonTemplate">
         <default-template use-for-branch-template="false">{}</default-template>
         <default-branch-template>{}</default-branch-template>
-        <template-description>test zero six (the second one)</template-description>
+        <template-description>A Test Template</template-description>
         <preferred-date-format></preferred-date-format>
         <templates max-id="1">
             <template id="0">
