@@ -7,7 +7,7 @@ Any changes made by editing the file will be reloaded automatically within a few
 To avoid any issues with syntax, it is recommended that webhook template modifications are performed by the [[Web UI|WebHook Templates : Web UI]] or REST API.
 
 The `webhook-templates.xml` is stored in `BuildServer/config` on the server. `BuildServer` is the [TeamCity Data Directory](https://confluence.jetbrains.com/display/TCD10/TeamCity+Data+Directory). 
-If no local webhook templates have been created or edited, the `webhook-templates.xml` file may not exist, and will need to be created.
+If no local webhook templates have been created or edited, the `webhook-templates.xml` file may not exist, and will need to be created if you want to manually edit it.
 
 Here is a very simple example of the `webhook-templates.xml` file. It is simply a `<webhook-templates>` XML element with one or more `<webhook-template>` elements inside it.
 ```xml
