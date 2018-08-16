@@ -4,7 +4,7 @@ These formats are also available in the 1.1.x.x versions, but WebHook Templates 
 
 1. [JSON](Example-Webhook-Output---JSON)
 1. Tailored JSON 
-1. [Name Value Pairs](Example-Webhook-Output-NameValuePairs)
+1. [Name Value Pairs](Example-Webhook-Output---Name-Value-Pairs)
 1. [XML](Example-Webhook-Output---XML)
 1. None
 
