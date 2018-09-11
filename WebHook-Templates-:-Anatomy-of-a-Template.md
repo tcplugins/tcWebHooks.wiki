@@ -119,4 +119,4 @@ There is a special type of build event called the "default build event template"
 | template | string | `{ "buildState" : "${buildState}" }` | The payload content |
 | branch-template | string | `{ "buildState" : "${buildState}", "branchName" : "${branchName}" }` | The payload content for builds which run from a VCS with [Feature Branch](https://confluence.jetbrains.com/display/TCD10/Working+with+Feature+Branches) support enabled |
 |use-template-for-branch-template | bool | false | Use the template for all builds, and ignore branch-template. |
-| states | list | buildSuccessfull, buildFailed | A list of states to which this build event template is attached |
+| states | list | buildSuccessful, buildFailed | A list of states to which this build event template is attached |
