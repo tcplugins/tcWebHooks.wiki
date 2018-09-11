@@ -103,7 +103,7 @@ Any PROVIDED template can be edited. It will be copied to `webhook-templates.xml
 | Name   | Type   | Example Value     | Description | 
 |--------|--------|-------------------|-------------|
 | id     | string | slack.com-compact | A unique id for this template. Used to link webhooks to templates  | 
-| enabled| bool   | true              | Disabling a template prevents it from being available for webhooks (to be implmented) | 
+| enabled| bool   | true              | Disabling a template prevents it from being available for webhooks (to be implemented) | 
 | rank   | int    | 100               | Determines a templates place in the list when creating a webhook (smallest at the top)| 
 | format | string | jsonTemplate      | Format of template content. Only jsonTemplate is supported |
 
@@ -117,6 +117,6 @@ There is a special type of build event called the "default build event template"
 |--------|--------|-------------------|-------------|
 | id     | int | 1 | Used internally to identify build event templates | 
 | template | string | `{ "buildState" : "${buildState}" }` | The payload content |
-| branch-template | string | `{ "buildState" : "${buildState}", "branchName" : "${branchName}" }` | The payload content for builds which run from a VCS with with [Feature Branch](https://confluence.jetbrains.com/display/TCD10/Working+with+Feature+Branches) support enabled |
+| branch-template | string | `{ "buildState" : "${buildState}", "branchName" : "${branchName}" }` | The payload content for builds which run from a VCS with [Feature Branch](https://confluence.jetbrains.com/display/TCD10/Working+with+Feature+Branches) support enabled |
 |use-template-for-branch-template | bool | false | Use the template for all builds, and ignore branch-template. |
 | states | list | buildSuccessfull, buildFailed | A list of states to which this build event template is attached |
