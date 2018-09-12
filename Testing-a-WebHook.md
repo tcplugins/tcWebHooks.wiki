@@ -1,21 +1,22 @@
 *Since version 1.1-RC1*
+
 It is possible to test a webhook configuration without having to run a build, and even possible to test changes to a webhook before it is saved. 
 
-### WebHook Testing
+## WebHook Testing
 
 
-### Limitations with WebHook Testing
-There are some quirks/limitations when testing from the webhooks edit screen, and the template edit screen. Please see the following list of details.
+## Limitations with WebHook Testing
+There are some quirks/limitations when testing from the webhooks edit screen, and the template edit screen. Please see the following list for details.
 
-##### The webhook is executed within the context of a user's request
+#### The webhook is executed within the context of a user's request
 This means that some variables are resolved by TeamCity. For example, if a build is triggered by the same user as is testing the webhook, the value for the variable `${triggeredBy}` will contain the string `'you'` rather than the actual username.
 
-##### A build is in a "finished" state
+#### A build is in a "finished" state
 When a webhook is executed during a normal build cycle, the build is not technically finished. This is because all the event listeners (of which tcWebhooks is one such listener) have not completed. The tcWebHooks event listener receives an instance of the `SBuild` interface. The implementation class is actually a `SRunningBuild` instance.
 
 However, when executing a test webhook, the `SBuild` is represented by an instance of a `SFinishedBuild` class. SFinishedBuild has a finish time and date set, which a SRunningBuild won't have. 
 
 Do not add `${buildFinishTime}` to a template, as this will resolve correctly in testing, but fail in a normal webhook execution.
 
-##### Dates and Times don't display consistently
+#### Dates and Times don't display consistently
 When showing dates in the user's context, TeamCity appears to format java `Date` objects for display rather than pass the object itself. If you are using dates in a template, don't forget to set the "Date Format" field on the template, so that the template renderer can format the date correctly.
