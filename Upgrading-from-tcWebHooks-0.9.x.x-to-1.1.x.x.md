@@ -1,6 +1,6 @@
 The tcWebHooks 1.1 version adds many new features. Upgrading should be seamless and is well unit tested. See [[Installing]] for more information on how to install the plugin.
 
-The following is a list of new features in 1.1
+The following is a list of new features in 1.1.x.x
 ### [[WebHook Templates|WebHook-Templates-:-An-Introduction]]
 The webhook formats in 0.9 [contain a lot of data](Example-Webhook-output), most of which is probably not necessary to be sent to your webhook endpoint. Templates allow the creation of specific payloads, which can then be reused across multiple webhooks.
 
