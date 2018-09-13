@@ -25,7 +25,7 @@ This shows you the headers and body sent by your webhook.
 It is possible to test a webhook configuration without having to run a build, and even possible to test changes to a webhook before it is saved.
 
 ### [[Trigger Filters|Applying-Filtering-Criteria-To-WebHook-Execution]]
-Trigger Filtering applies a regular expression (regex) match before executing a webhook. Filters are defined by editing the plugin-settings.xml file on the server like the following example:
+Trigger Filtering applies a regular expression (regex) match before executing a webhook. Filters are defined by editing the `plugin-settings.xml` file on the server like the following example:
 ```xml
 	  <trigger-filters>
 	  	<filter value="${branchDisplayName}" regex="^master$" enabled="true"/>
