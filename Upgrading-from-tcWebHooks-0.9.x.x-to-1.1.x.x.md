@@ -17,3 +17,23 @@ This shows you the headers and body sent by your webhook.
 
 ### [[Testing webhooks|Testing-a-WebHook]] (without running a build)
 It is possible to test a webhook configuration without having to run a build, and even possible to test changes to a webhook before it is saved.
+
+### [[Trigger Filters|Applying-Filtering-Criteria-To-WebHook-Execution]]
+Trigger Filtering applies a regular expression (regex) match before executing a webhook. Filters are defined by editing the plugin-settings.xml file on the server like the following example:
+```xml
+	  <trigger-filters>
+	  	<filter value="${branchDisplayName}" regex="^master$" enabled="true"/>
+	  	<filter value="${buildInternalTypeId}" regex="^bt\d$" enabled="true"/>
+	  </trigger-filters>
+```
+### [[Custom Headers]]
+Add custom headers to a webhook request by adding a `<headers>` element to the `plugin-settings.xml` file. 
+
+An example configuration:
+```xml
+      <headers>
+        <header name="my-header-showing-build-name" value="${buildName}" />
+      </headers>
+```
+### [[Authentication via UI|Enabling Authentication]]
+Version 1.1.x.x adds a UI for editing authentication settings, and support for both Basic Authentication and Bearer Authentication methods.
