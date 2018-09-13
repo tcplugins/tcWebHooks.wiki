@@ -11,6 +11,12 @@ The *WebHooks* tab on the Project Overview and Build Overview pages show configu
 
 There is also a history page showing all webhook events, which can be accessed from the *WebHooks* tab in the TeamCity Administration section.
 
+### Added items to TeamCity Administration Pages
+Both *WebHooks* and *WebHooks REST API* have entries in the *Server Administation* area of TeamCity. These pages confirm that plugins are installed correctly, and also provide links to the WebHook Templates and WebHook History pages.
+
+## Added items to the Project Settings pages
+In addition to viewing webhooks on tab on the *Build Overview* and *Project Overview* pages, webhooks are also shown in the *Project Settings* pages. All these shown an overview of the configured webhooks and provide links to the WebHooks Editing screen.
+
 ### Embedded test endpoint
 Create a webhook and point it at `http://your_teamcity_server/webhooks/endpoint.html`
 This shows you the headers and body sent by your webhook.
