@@ -41,7 +41,7 @@ When preemptive is disabled, each WebHook request makes two requests. The first 
 When preemptive is enabled, the _Authorization_ header is sent with the first (and only) request. This could be considered a small security risk, in that the client is sending the token before being requested to, but it saves having to do two requests for every webhook. In some cases it's also a requirement. See note below.
 
 ### **Please Note** 
-Preemptive must be enabled for Bearer authentication to work with Atlassion Stride. This is because the 401 response from Stride does not include the `WWW-Authenticate: Bearer` header, which tells HttpClient to use the Bearer authentication scheme to resolve the credentials.
+Preemptive must be enabled for Bearer authentication to work with Atlassian Stride. This is because the 401 response from Stride does not include the `WWW-Authenticate: Bearer` header, which tells HttpClient to use the Bearer authentication scheme to resolve the credentials.
 
 ### **Bearer Token**
 The token to present to the server. It is sent as the value in the _Authorization_ header. eg `Authorization: Bearer my_token`
