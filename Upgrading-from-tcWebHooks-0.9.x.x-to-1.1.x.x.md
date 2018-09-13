@@ -41,5 +41,5 @@ An example configuration:
         <header name="my-header-showing-build-name" value="${buildName}" />
       </headers>
 ```
-### [[Authentication via UI|Enabling Authentication]]
+### [[Edit Authentication in the UI|Enabling Authentication]]
 Version 1.1.x.x adds a UI for editing authentication settings, and support for both Basic Authentication and Bearer Authentication methods.
