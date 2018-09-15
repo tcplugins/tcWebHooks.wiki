@@ -16,7 +16,7 @@ When a webhook is executed during a normal build cycle, the build is not technic
 
 However, when executing a test webhook, the `SBuild` is represented by an instance of a `SFinishedBuild` class. SFinishedBuild has a finish time and date set, which a SRunningBuild won't have. 
 
-Do not add `${buildFinishTime}` to a template, as this will resolve correctly in testing, but fail in a normal webhook execution.
+Do not add `${buildFinishTime}` to a template, as this will resolve correctly in testing, but fail in a normal webhook execution. If you want to have pseudo "finish time", add a field to your template which has a value of `${currentTime}`. Obviously this only makes sense for the finished states (success, failure, fixed, broken). This is how the *elasticsearch* template works.
 
 #### Dates and Times don't display consistently
 When showing dates in the user's context, TeamCity appears to format java `Date` objects for display rather than pass the object itself. If you are using dates in a template, don't forget to set the "Date Format" field on the template, so that the template renderer can format the date correctly.
