@@ -25,3 +25,5 @@ When showing dates in the user's context, TeamCity appears to format java `Date`
 When a webhook executes for a `buildStarted` event as part of a normal build, teamcity has not yet resolved most of the `%env.*`, `%system.*` and `%teamcity.*` variables. Also, the branch name has not been resolved and change information has not been loaded.
 
 However, when executing a test webhook from the UI, the build is in the finished state (see above), and all of these variables will resolve correctly, even if you're testing the `buildStarted` event.
+
+For this reason, it's often more useful to send a webhook on the `changesLoaded` event.
