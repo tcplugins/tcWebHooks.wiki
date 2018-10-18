@@ -18,4 +18,4 @@ Add Basic Authentication credentials if required.
 ![Configure Authentication (if required)](https://github.com/tcplugins/tcWebHooks/blob/master/docs/images/Screenshot_AddWebHook_06_Authentication.png?raw=true)
 For more information about this setting, please see [[Enabling-Authentication]].
 
-![Preview the output if you want to](https://github.com/tcplugins/tcWebHooks/blob/master/docs/images/Screenshot_AddWebHook_07_PreviewPayloadContent.png?raw=true)
+![Preview the output if you want to](https://github.com/tcplugins/tcWebHooks/blob/master/docs/images/Screenshot_EditWebHook_04_PreviewPayloadContent.png?raw=true)
