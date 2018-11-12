@@ -4,7 +4,7 @@ The following is a list of new features in 1.1.x.x
 ### [[WebHook Templates|WebHook-Templates-:-An-Introduction]]
 The webhook formats in 0.9 [contain a lot of data](Example-Webhook-output), most of which is probably not necessary to be sent to your webhook endpoint. Templates allow the creation of specific payloads, which can then be re-used across multiple webhooks.
 
-![Editing templates has a simple UI](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_Templates_EditBuildEventTemplate.png)
+![Editing templates has a simple UI](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_Edit_Build_Event_Template.png)
 
 There are also some templates bundled with the 1.1 release. The old webhook 0.9 payload formats are still available and are labelled as **Legacy WebHook** formats. Any webhooks configured in 0.9 will be automatically converted to use the equivalent legacy format.
 
