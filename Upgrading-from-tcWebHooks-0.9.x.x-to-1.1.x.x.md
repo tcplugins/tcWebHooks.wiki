@@ -1,4 +1,11 @@
-The tcWebHooks 1.1 version adds many new features. Upgrading should be seamless and is well unit tested. See [[Installing]] for more information on how to install the plugin.
+The tcWebHooks 1.1 version adds many new features. Upgrading should be seamless and is well unit tested. See [[Installing]] for more information on how to install the plugin. 
+
+If you want to take a backup before upgrading, all webhook configuration is store in the `plugin-settings.xml` files on the server. Either backup all these files (there is one in each project folder inside `BuildServer/config/*`, or simply zip up or copy the whole `BuildServer/config/` folder itself.
+
+From 1.1, the plugin is formed of two zip files:
+1. `tcWebhooks-1.1.x.x.zip` - The base pluging
+2. `tcWebHooks-REST-API-1.1.x.x.zip` - The REST API for template editing.
+The second plugin is only required when editing templates.
 
 The following is a list of new features in 1.1.x.x
 ### [[WebHook Templates|WebHook-Templates-:-An-Introduction]]
