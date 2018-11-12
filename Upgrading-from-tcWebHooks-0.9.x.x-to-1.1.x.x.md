@@ -21,6 +21,7 @@ Both *WebHooks* and *WebHooks REST API* have entries in the *Server Administatio
 
 ### Added a WebHook section to the Project Settings pages
 In addition to viewing webhooks on a tab on the *Build Overview* and *Project Overview* pages, webhooks are also shown in the *Project Settings* pages. All these show an overview of the configured webhooks and provide links to the WebHooks Editing screen.
+![Webhooks section in Project Settings](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_Edit_Project_Settings.png)
 
 ### Embedded test endpoint
 Create a webhook and point it at `http://your_teamcity_server/webhooks/endpoint.html`
@@ -30,6 +31,9 @@ This shows you the headers and body sent by your webhook.
 ### [[Testing webhooks|Testing-a-WebHook]] (without running a build)
 It is possible to test a webhook configuration without having to run a build, and even possible to test changes to a webhook before it is saved.
 ![Preview and execute a webhook before saving it](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_EditWebHook_04_PreviewPayloadContent.png)
+
+It's also possible to test a template during editing
+![Preview and test WebHook Template Edits](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_Template_preview_and_execute.png)
 
 ### [[Trigger Filters|Applying-Filtering-Criteria-To-WebHook-Execution]]
 Trigger Filtering applies a regular expression (regex) match before executing a webhook. Filters are defined by editing the `plugin-settings.xml` file on the server like the following example:
