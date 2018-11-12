@@ -4,6 +4,8 @@ The following is a list of new features in 1.1.x.x
 ### [[WebHook Templates|WebHook-Templates-:-An-Introduction]]
 The webhook formats in 0.9 [contain a lot of data](Example-Webhook-output), most of which is probably not necessary to be sent to your webhook endpoint. Templates allow the creation of specific payloads, which can then be re-used across multiple webhooks.
 
+![Editing templates has a simple UI](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_Templates_EditBuildEventTemplate.png)
+
 There are also some templates bundled with the 1.1 release. The old webhook 0.9 payload formats are still available and are labelled as **Legacy WebHook** formats. Any webhooks configured in 0.9 will be automatically converted to use the equivalent legacy format.
 
 ### WebHook History Events
@@ -27,6 +29,7 @@ This shows you the headers and body sent by your webhook.
 
 ### [[Testing webhooks|Testing-a-WebHook]] (without running a build)
 It is possible to test a webhook configuration without having to run a build, and even possible to test changes to a webhook before it is saved.
+![Preview and execute a webhook before saving it](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_EditWebHook_04_PreviewPayloadContent.png)
 
 ### [[Trigger Filters|Applying-Filtering-Criteria-To-WebHook-Execution]]
 Trigger Filtering applies a regular expression (regex) match before executing a webhook. Filters are defined by editing the `plugin-settings.xml` file on the server like the following example:
