@@ -8,11 +8,14 @@ There are also some templates bundled with the 1.1 release. The old webhook 0.9 
 
 ### WebHook History Events
 The *WebHooks* tab on the Project Overview and Build Overview pages show configured webhooks and now also show recent webhook execution events.
-
+![Project WebHook History](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_project_webhook_history.png)
 There is also a history page showing all webhook events, which can be accessed from the *WebHooks* tab in the TeamCity Administration section.
+![WebHook History Page](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_webhook_history_errored.png)
 
 ### Added sections to TeamCity Administration Pages
 Both *WebHooks* and *WebHooks REST API* have entries in the *Server Administation* area of TeamCity. These pages confirm that plugins are installed correctly, and also provide links to the WebHook Templates and WebHook History pages.
+![WebHook Tab in TeamCity Administration section](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_webhook_admin_screen.png)
+![WebHook REST API page in TeamCity Administration section](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_webhooks_rest_api_admin_page.png)
 
 ### Added a WebHook section to the Project Settings pages
 In addition to viewing webhooks on a tab on the *Build Overview* and *Project Overview* pages, webhooks are also shown in the *Project Settings* pages. All these show an overview of the configured webhooks and provide links to the WebHooks Editing screen.
@@ -20,6 +23,7 @@ In addition to viewing webhooks on a tab on the *Build Overview* and *Project Ov
 ### Embedded test endpoint
 Create a webhook and point it at `http://your_teamcity_server/webhooks/endpoint.html`
 This shows you the headers and body sent by your webhook.
+![Testing Endpoint and Viewer](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_webhooks_test_endpoint_viewer.png)
 
 ### [[Testing webhooks|Testing-a-WebHook]] (without running a build)
 It is possible to test a webhook configuration without having to run a build, and even possible to test changes to a webhook before it is saved.
@@ -43,3 +47,4 @@ An example configuration:
 ```
 ### [[Edit Authentication in the UI|Enabling Authentication]]
 Version 1.1.x.x adds a UI for editing authentication settings, and support for both Basic Authentication and Bearer Authentication methods.
+![WebHook Authentication UI](https://raw.githubusercontent.com/tcplugins/tcWebHooks/master/docs/images/Screenshot_webhook_editauth.png)
