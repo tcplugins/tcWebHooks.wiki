@@ -5,9 +5,10 @@ If you want to take a backup before upgrading, all webhook configuration is stor
 From 1.1, the plugin is formed of two zip files:
 1. `tcWebhooks-1.1.x.x.zip` - The base pluging
 2. `tcWebHooks-REST-API-1.1.x.x.zip` - The REST API for template editing.
+
 The second plugin is only required when editing templates.
 
-The following is a list of new features in 1.1.x.x
+## The following is a list of new features in 1.1.x.x
 ### [[WebHook Templates|WebHook-Templates-:-An-Introduction]]
 The webhook formats in 0.9 [contain a lot of data](Example-Webhook-output), most of which is probably not necessary to be sent to your webhook endpoint. Templates allow the creation of specific payloads, which can then be re-used across multiple webhooks.
 
