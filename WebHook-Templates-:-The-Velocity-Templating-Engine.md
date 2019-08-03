@@ -1,0 +1,68 @@
+_Since tcWebHooks 1.2.0-alpha1_
+
+The [Velocity Template](https://velocity.apache.org/engine/1.7/user-guide.html) engine adds conditional logic, loops and object accessing to WebHook Templates.
+
+When creating or editing a WebHook Template, choose a _Payload Format_ which contains the name "Velocity Template".
+Any templates using this format will be parsed by the Velocity Template engine as they are rendered by the webhook.
+
+### WebHook Velocity Extensions
+Velocity allows additional commands to be added by way of Velocity Directives. The following directives are available for use in webhook templates.
+
+- `#escapejson(String)` - Escapes a string into valid JSON.
+- `#tojson(Object)` - Converts an object into a JSON structure using the GSON library.
+- `#capitalise(String), #capitalize(String)` - Converts the first letter of each word to a capital letter.
+- `#now(String)` - Return the date/time using the format provided (uses SimpleDateFormat).
+- `#substr(text, startIndex, endIndex, minLength)` - Returns the sub string of _text_ starting at _startIndex_ and finishing at _endIndex_, if _text_ is longer than _minLength_.
+- `#sanitise(String), sanitize(String)` - Converts some problematic charaters into underscores.
+
+### Velocity templating examples
+
+#### Get the 7 digit githash from a 32 digit commit hash
+```
+#substr($build_vcs_number,0,7,32)
+```
+
+#### Iterate over a change set in a loop
+Uses a Velocity macro.
+```
+## Define macro called "showchanges"
+#macro( showchanges $mychanges)
+  #if ( $mychanges.size() > 0 ) 
+    #foreach( $change in $mychanges )
+      #substr($change.version,0,7,32) :: $change.change.username :: #escapejson($change.change.comment)
+    #end
+  #else No Changes found #end
+#end
+
+## Access the macro defined above
+#showchanges( $changes )
+```
+
+#### Print list of Ignored Tests
+Note: This makes use of the new _build_, _project_ and _buildType_ objects since 1.2.0-alpha3
+```
+## Create a variable to hold the result of build.getFullStatistics()
+#set ($buildStatistics = $build.fullStatistics)
+
+## Loop over tests and print name and status.
+#foreach ($test in $buildStatistics.allTests)
+    #if( $test.status.isIgnored() )
+       "test-$test.testRunId" : "$test.test.name - $test.status",
+    #end
+#end
+```
+
+#### Print the build's statistics.
+These are typically items like code coverage, etc.
+Note: This makes use of the new _build_, _project_ and _buildType_ objects since 1.2.0-alpha3
+```
+## Create a variable to hold the result of build.getStatisticValues()
+#set ($statsValues = $build.statisticValues)
+
+## Loop over stats and print name (key) and value (converted from bigDecimal to integer).
+#foreach ($mapEntry in $statsValues.entrySet())
+  #if ( $mapEntry.value )
+    "$mapEntry.key": $mapEntry.value.intValue(),
+  #end
+#end
+```
