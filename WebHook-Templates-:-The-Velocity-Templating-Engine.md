@@ -67,7 +67,7 @@ Note: This makes use of the new _build_, _project_ and _buildType_ objects since
 #end
 ```
 
-## Print all Ignored tests as JSON
+#### Print all Ignored tests as JSON
 This could be modified to print failed tests, or all tests.
 Note: This makes use of the new _build_, _project_ and _buildType_ objects since 1.2.0-alpha3
 ```
