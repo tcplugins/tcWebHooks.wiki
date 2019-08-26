@@ -38,7 +38,7 @@ Uses a Velocity macro.
 #showchanges( $changes )
 ```
 
-#### Print list of Ignored Tests
+#### Print test counts and then list all Ignored Tests
 Note: This makes use of the new _build_, _project_ and _buildType_ objects since 1.2.0-alpha3
 ```
 ## Create a variable to hold the result of build.getFullStatistics()
