@@ -66,3 +66,25 @@ Note: This makes use of the new _build_, _project_ and _buildType_ objects since
   #end
 #end
 ```
+
+## Print all Ignored tests as JSON
+This could be modified to print failed tests, or all tests.
+Note: This makes use of the new _build_, _project_ and _buildType_ objects since 1.2.0-alpha3
+```
+#set ($buildStatistics = $build.fullStatistics)
+{
+    "buildName": "${buildType.name}",
+    "projectName" : "${project.externalId}",
+    "successfulTests": $buildStatistics.passedTestCount, 
+    "failedTests" : $buildStatistics.failedTestCount,
+    "ignoredTests": $buildStatistics.ignoredTestCount,
+    "mutedTests"  : $buildStatistics.mutedTestsCount,
+#foreach ($test in $buildStatistics.allTests)
+    #if( $test.status.isIgnored() )
+       "test-$test.testRunId" : "$test.test.name - $test.status",
+    #end
+#end 
+## Add an extra field here on the end, so that we can have a line without a trailing comma (otherwise JSON is invalid).
+    "buildResult" : "${buildResult}"
+}
+```
