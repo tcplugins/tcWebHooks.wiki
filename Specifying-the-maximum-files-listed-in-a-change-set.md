@@ -1,7 +1,5 @@
 *Since v1.1.352.395 and v1.2.0-alpha.4*
 
-# Specifying the maximum files listed in a change set
-
 When tcWebHooks processes the build object to create the payload for a webhook, it build a `changes` object which contains an array of the changes relevant to the build. See the following example:
 
 ```
