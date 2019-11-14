@@ -1,6 +1,6 @@
 *Since v1.1.352.395 and v1.2.0-alpha.4*
 
-When tcWebHooks processes the build object to create the payload for a webhook, it build a `changes` object which contains an array of the changes relevant to the build. See the following example:
+When tcWebHooks processes the build object to create the payload for a webhook, it generates a `changes` object which contains an array of the changes relevant to the build. See the following example:
 
 ```
     "changes": [
@@ -36,6 +36,42 @@ When tcWebHooks processes the build object to create the payload for a webhook, 
             "tcwebhooks-core/src/main/java/webhook/teamcity/BuildStateEnum.java",
             "tcwebhooks-core/src/main/java/webhook/teamcity/payload/content/WebHookPayloadContent.java"
           ],
+          "comment": "Set \"running\" status to something relevant to result.\n\nAddresses issue #138",
+          "username": "netwolfuk",
+          "vcsRoot": "github-tcwebhooks"
+        }
+      }
+    ]
+```
+In the above example, there are three changes, with a few files each. A total seven changed files in this changeset. However, for a large branch rebase or branch copy, this set of files can number in the thousands.
+
+When the change set is large, it is expensive to generate the changed file list and produces a very large webhook payload.
+
+Since v1.1.352.395 the behaviour has changed to only include the list of files if the total file count is 100 or less. Otherwise, the `files` object will be null, and will therefore not be serialised by the JSON parser.
+
+If the above change set had included 101 or more files, the resulting payload would like look the following:
+
+```
+    "changes": [
+      {
+        "version": "fff02ffeedaef9adf5efe81bb485cb56a58c3f5d",
+        "change": {
+          "comment": "Add ability to limit or exclude vcs file list whilst building payload",
+          "username": "netwolfuk",
+          "vcsRoot": "github-tcwebhooks"
+        }
+      },
+      {
+        "version": "d489de89fa31a7db23e7cc2a98e347dd175ed0a0",
+        "change": {
+          "comment": "Use java 7 for 1.1.x.x",
+          "username": "netwolfuk",
+          "vcsRoot": "github-tcwebhooks"
+        }
+      },
+      {
+        "version": "c72e4a7cd653e6651d2931ce3c5d53fb7ee3274c",
+        "change": {
           "comment": "Set \"running\" status to something relevant to result.\n\nAddresses issue #138",
           "username": "netwolfuk",
           "vcsRoot": "github-tcwebhooks"
