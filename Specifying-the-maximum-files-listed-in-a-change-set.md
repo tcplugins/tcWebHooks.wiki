@@ -80,12 +80,7 @@ If the above change set had included 101 or more files, the resulting payload wo
     ]
 ```
 
-This change includes the following new features:
-1. The list of changed VCS files can be disabled.
-2. The list of changed VCS files can be disabled if it is too large. The default value is 100 files across all changes in a build.
-
-NOTE: In the cases where the change list is disabled or too large (1 & 2
-above), the payload will contain a `null` files list.
+As indicated above, in the cases where the change list is disabled or too large, the payload will contain a `null` files list.
 This is preferable to returning an empty list, because the empty list
 implies no actual changed files were included in the change.
 A null change list will typically be serialised to nothing in JSON or
@@ -93,21 +88,7 @@ XML, so the json array or xml element will be missing from the payload.
 If your endpoint is expecting these, then it should fail in this
 scenario or handle the missing field gracefully.
 
-**Enables control over whether or not to include the list of files in a
-change.** This can be enabled in the three ways below, in order of
-priority.
-
-1. Add a 'param' named 'includeChangeFileList' to a webhook config by
-editing plugin-settings.xml
-2. Add a build parameter to a buildType or project called
-'webhook.includeChangeFileList'
-3. Define a property in teamcity's internal properties file called
-'webhook.includeChangeFileList'.
-
-The value must be a string representation of a boolean. eg, "true" or
-anything else will evaluate to false.
-
-**Enables control over the maximum number of files changed in a build
+**Control the maximum number of files changed in a build
 before the changed file list is null.** This can be controlled in the
 three ways below, in order of priority.
 
@@ -119,4 +100,10 @@ editing plugin-settings.xml
 'webhook.maxChangeFileListSize'
 
 If the total number of files is greater than `maxChangeFileListSize`,
-then the change list will be null. See note above.
+then the change list will be null.
+
+| Value | Effect |
+|-------|--------|
+| 0 | No `file` array will be included (`null`). This effectively disables the file list. |
+| 100 (default) | A change set of 100 or less files will contain a `files` array which contains the list of files in the change. For change sets larger than this value, the `files` array will be null. |
+| -1 | All files will be included in the `files` array, regardless of the file list. This re-instates the old behaviour and is not recommended. |
