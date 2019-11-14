@@ -104,6 +104,6 @@ then the change list will be null.
 
 | Value | Effect |
 |-------|--------|
-| 0 | No `file` array will be included (`null`). This effectively disables the file list. |
+| 0 | The `files` array will not be included (`null`). This effectively disables the file list. |
 | 100 (default) | A change set of 100 or less files will contain a `files` array which contains the list of files in the change. For change sets larger than this value, the `files` array will be null. |
 | -1 | All files will be included in the `files` array, regardless of the file list. This re-instates the old behaviour and is not recommended. |
