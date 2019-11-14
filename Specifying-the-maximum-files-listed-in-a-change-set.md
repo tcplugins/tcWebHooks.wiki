@@ -2,7 +2,7 @@
 
 When tcWebHooks processes the build object to create the payload for a webhook, it generates a `changes` object which contains an array of the changes relevant to the build. See the following example:
 
-```
+```json
     "changes": [
       {
         "version": "fff02ffeedaef9adf5efe81bb485cb56a58c3f5d",
@@ -51,7 +51,7 @@ Since v1.1.352.395 the behaviour has changed to only include the list of files i
 
 If the above change set had included 101 or more files, the resulting payload would like look the following:
 
-```
+```json
     "changes": [
       {
         "version": "fff02ffeedaef9adf5efe81bb485cb56a58c3f5d",
