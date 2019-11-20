@@ -1,4 +1,4 @@
-*Since v1.1.352.395 and v1.2.0-alpha.4*
+*Since v1.1.355.396 and v1.2.0-alpha.4*
 
 When tcWebHooks processes the build object to create the payload for a webhook, it generates a `changes` object which contains an array of the changes relevant to the build. See the following example:
 
@@ -47,7 +47,7 @@ In the above example, there are three changes, with a few files each. A total se
 
 When the change set is large, it is expensive to generate the changed file list and produces a very large webhook payload.
 
-Since v1.1.352.395 the behaviour has changed to only include the list of files if the total file count is 100 or less. Otherwise, the `files` object will be null, and will therefore not be serialised by the JSON parser.
+Since v1.1.355.396 the behaviour has changed to only include the list of files if the total file count is 100 or less. Otherwise, the `files` object will be null, and will therefore not be serialised by the JSON parser.
 
 If the above change set had included 101 or more files, the resulting payload would like look the following:
 
