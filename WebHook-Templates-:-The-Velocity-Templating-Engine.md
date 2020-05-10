@@ -14,6 +14,10 @@ Velocity allows additional commands to be added by way of Velocity Directives. T
 - `#now(String)` - Return the date/time using the format provided (uses SimpleDateFormat).
 - `#substr(text, startIndex, endIndex, minLength)` - Returns the sub string of _text_ starting at _startIndex_ and finishing at _endIndex_, if _text_ is longer than _minLength_.
 - `#sanitise(String), sanitize(String)` - Converts some problematic charaters into underscores.
+- `$jsonTool.jsonToMap(String)` - Converts a JSON string into a Java Map instance. - Since 1.2.0-alpha.4
+- `$nullUtils.toUnResolved(Object)` - Returns the object, or the string _UNRESOLVED_ if the object is null - Since 1.2.0-alpha.6
+- `$nullUtils.toUnResolved(Object, boolean)` - Returns the object, or the string _"UNRESOLVED"_ or _UNRESOLVED_. The _UNSRESOLVED_ is inside double quotes if the boolean is true. - Since 1.2.0-alpha.6
+
 
 ### Velocity templating examples
 
