@@ -1,4 +1,4 @@
-> :info: Since TeamCity 2019.2, this is no longer required.
+> :information_source: Since TeamCity 2019.2, this procedure is no longer required.
 
 For background info, see #43
 
