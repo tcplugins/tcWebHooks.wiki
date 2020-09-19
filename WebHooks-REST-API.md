@@ -6,7 +6,8 @@ This first version supports the CRUD of [[WebHook-Templates|WebHook-Templates-:-
 
 The base URL for the Templates section of WebHook REST API is `/app/rest/webhooks/templates` and an Administration tab is located at `/admin/admin.html?item=tcWebHooksRestApi`
 
-## Fixing a JAXB jar conflict with the REST API (for TeamCity versions prior to TeamCity 2019.2)
+## Fixing a JAXB jar conflict with the REST API
+:information_source: Note: Since TeamCity 2019.2, this procedure is no longer required.
 When the tcWebHooksPlugin-REST-API is first installed, there is a jar conflict with the TeamCity REST API plugin.
  - After the tcWebHooksPlugin-REST-API plugin has been installed and teamcity has restarted
  - Go to the Administration section in teamcity. 
