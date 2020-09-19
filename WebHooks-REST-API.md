@@ -1,12 +1,10 @@
-_Since v1.1_
+_Since v1.1, enhanced in v1.2_
 
-tcWebHooks has introduced a new REST API which can be installed as an additional plugin. See [releases](https://github.com/tcplugins/tcWebHooks/releases)
+tcWebHooks has introduced a REST API which can be installed as an additional plugin. To [download the REST API Plugin see releases](https://github.com/tcplugins/tcWebHooks/releases)
 
-tcWebHooks v1.1 supports the creation and editing of [[WebHook-Templates|WebHook-Templates-:-An-Introduction]].
-
-tcWebHooks v1.2 supports the creation and editing of [[Webhook-Parameters|Webhook-Parameters---aka-Custom-Payload-Parameters]].
-
-Note: It does not yet support editing webhooks.
+* tcWebHooks v1.1 supports the creation and editing of [[WebHook-Templates|WebHook-Templates-:-An-Introduction]].
+* tcWebHooks v1.2 supports the creation and editing of [[Webhook-Parameters|Webhook-Parameters---aka-Custom-Payload-Parameters]].
+* Note: It does not yet support editing webhooks.
 
 
 The base URL for the Templates section of WebHook REST API is `/app/rest/webhooks/templates` and an Administration tab is located at `/admin/admin.html?item=tcWebHooksRestApi`
