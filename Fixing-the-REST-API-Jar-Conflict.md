@@ -1,3 +1,5 @@
+> :info: Since TeamCity 2019.2, this is no longer required.
+
 For background info, see #43
 
 > :warning: After cleaning the TeamCity REST API jar, TeamCity will be degraded until it is restarted.
