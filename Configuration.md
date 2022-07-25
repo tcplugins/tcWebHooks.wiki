@@ -10,6 +10,7 @@
 * [[Advanced-Editing-of-tcWebHooks-configuration]]
 * [[Customising-the-buildStatusHtml-Message]] - This method is not recommended. Templates are a better way to achieve this.
 * [[Specifying-the-maximum-files-listed-in-a-change-set]]
+* [[Hiding-Sensitive-Values-In-WebHook-Configuration]]
 
 ##  Adding/Editing Templates
 * [[WebHook-Templates-:-An-Introduction]]
