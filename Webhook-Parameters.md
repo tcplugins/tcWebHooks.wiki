@@ -1,4 +1,3 @@
-# Webhook Parameters
 A webhook parameter is a variable that can be included in a webhook payload or URL. This can be either a legacy payload, or a templated payload. Parameters can contain other variables, and resolution will be attempted when the payload is assembled.
 
 There are three ways to define a parameter:
@@ -65,16 +64,3 @@ Configuration parameters are scoped to the webhook in which they are defined. Th
  **Note**: Since tcwebhooks 1.2 alpha 9, parameters, filters, and headers have been editable in the UI if the tcwebhooks REST API plugin is installed.
 
 Also, the configuration parameters have been enhanced to support the options available to Webhook Project Parameters.
-
-###### Example of full options available since tcwebhooks 1.2 alpha 8
-
-```
-<webhooks ...>
-  <webhook ...>
-    <parameters>
-	     <param name="color" value="red" />
-	     <param name="notify" value="1" />
-    </parameters>
-  </webhook>
-</webhooks>
-```
