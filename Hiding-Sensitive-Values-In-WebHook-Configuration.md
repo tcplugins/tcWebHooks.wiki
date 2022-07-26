@@ -47,4 +47,4 @@ TeamCity will store the secure values in the `project-config.xml` in a format si
 ```
 
 ## Showing secure values
-It's possible to show the full URL in the history and log the payload and URL to the log by unchecking the checkbox labeled `Show simplified URL in UI and prevent payload from logging secure values.` when editing the WebHook edit dialog box. See the above screen shot showing the editing of a webhook.
+It's possible to show the full URL in the history - and to log the payload and URL to the log - by unchecking the checkbox labeled `Show simplified URL in UI and prevent payload from logging secure values` when editing the WebHook edit dialog box. See the above screen shot showing the editing of a webhook.
