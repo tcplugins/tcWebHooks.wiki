@@ -31,5 +31,20 @@ Additionally, values are masked in the `teamcity-server.log`.
     [2022-07-25 10:35:55,131]   INFO -   jetbrains.buildServer.SERVER - AbstractWebHookExecutor ::  :: WebHook triggered : ******** using template w_slack_custom returned 200 OK
     [2022-07-25 10:35:55,131]  DEBUG -   jetbrains.buildServer.SERVER - AbstractWebHookExecutor :: :doPost :: Hiding content payload because it may contain secured values. To log content to this log file uncheck 'Secure Values' in the WebHook edit dialog. 
 
+### TeamCity's storage of secure values
+TeamCity will store the secure values in the `project-config.xml` in a format similar to the following:
+```
+    <extension id="PROJECT_EXT_23" type="tcWebHookParameter">
+      <parameters>
+        <param name="boolean.forceResolveTeamCityVariable" value="false" />
+        <param name="boolean.includedInLegacyPayloads" value="false" />
+        <param name="boolean.secure" value="true" />
+        <param name="name" value="my-secure-value" />
+        <param name="secure:value" value="zxxaeec8f6f6d499cc0f0456adfd76876519458c4439eb84d70a3f8d06a8c747877bd25ad6b07ec939fb78bd8a6714ab4bc8e36534975a99138f73976b4d658c5065d7c5b0bfc93df9f1c2b56455c2b4a5dd630cdfa55c148bb3f8f84e9f8e03d0e8f93d0b690102517764625e912bbf848" />
+        <param name="templateEngine" value="STANDARD" />
+      </parameters>
+    </extension>
+```
+
 ## Showing secure values
 It's possible to show the full URL in the history and log the payload and URL to the log by unchecking the checkbox labeled `Show simplified URL in UI and prevent payload from logging secure values.` when editing the WebHook edit dialog box. See the above screen shot showing the editing of a webhook.
