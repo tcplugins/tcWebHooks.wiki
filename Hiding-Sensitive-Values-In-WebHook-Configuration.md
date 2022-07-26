@@ -8,7 +8,7 @@ Therefore, create the parameter as a Webhook Project Parameter on the WebHook ed
 Set the variable type as "Password". This tells tcWebHooks to ask TeamCity to store it securely. The value will be stored by teamcity as a hashed value, and will be externalised from the project configuration files if you have your project configured to use a VCS for storing settings.
 
 ### Creating a WebHook Project Parameter
-Navigate the WebHook editing page in teamcity (se [[Creating-a-WebHook]]) and click the link labeled `Click to create a new Parameter for this project`
+Navigate the WebHook editing page in teamcity (see [[Creating-a-WebHook]]) and click the link labeled `Click to create a new Parameter for this project`
 
 ![image](https://user-images.githubusercontent.com/88687/180750183-17ebf6f3-8ff3-414e-aefe-f2c064a24865.png)
 
