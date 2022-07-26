@@ -40,7 +40,7 @@ TeamCity will store the secure values in the `project-config.xml` in a format si
         <param name="boolean.includedInLegacyPayloads" value="false" />
         <param name="boolean.secure" value="true" />
         <param name="name" value="my-secure-value" />
-        <param name="secure:value" value="zxxaeec8f6f6d499cc0f0456adfd76876519458c4439eb84d70a3f8d06a8c747877bd25ad6b07ec939fb78bd8a6714ab4bc8e36534975a99138f73976b4d658c5065d7c5b0bfc93df9f1c2b56455c2b4a5dd630cdfa55c148bb3f8f84e9f8e03d0e8f93d0b690102517764625e912bbf848" />
+        <param name="secure:value" value="zxxaeec8f6f6d499cc0f0456adfd76876519458c4439eb84d70e8f93d0b690102517764625e912bbf848" />
         <param name="templateEngine" value="STANDARD" />
       </parameters>
     </extension>
