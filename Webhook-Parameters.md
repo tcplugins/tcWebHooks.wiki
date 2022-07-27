@@ -20,6 +20,8 @@ They are similar to TeamCity Parameters, but with the following extra features:
 - When marked as _Password_ parameters, they will be externalised by TeamCity and not included in project configuration. Eg, when storing project configuration in VCS.
 - Scoped to the project in which they are defined and any sub-projects. Can be used by any webhook as long as the running build is in the same scope as the parameter.
 
+![image](https://user-images.githubusercontent.com/88687/180756326-5c94e5ef-1c8d-4e43-af91-3858e7b33398.png)
+
 ### TeamCity Build and Project Parameters
 TeamCity Parameters are presented in the TeamCity UI. They're a quick and easy way to create a variable for use in a webhook payload. **Note**: Teamcity parameters are not recommended for storing sensitive values for use with webhooks because the actual value is masked in _Build Finished_ events, and is therefore not available to tcWebHooks.
 
@@ -35,9 +37,7 @@ Insert screen shot here
 TeamCity Parameters are a quick and convenient way to create a variable for use with webhooks, however be aware that the password type of parameter is obscured in the build finished stage.
 Therefore it's not possible to use a TeamCity Parameter to store hidden values that you want to use in a webhook.
 
-For more information on passing passwords and token to webhooks see the Storing sensitive values page. 
-
-Insert link here
+For more information on passing passwords and token to webhooks see [[Hiding-Sensitive-Values-In-WebHook-Configuration]].
 
 ### Webhook Configuration Parameters
 Configuration parameters are the original way of defining parameters, and are stored in the webhook configuration in `plugin-settings.xml`.
