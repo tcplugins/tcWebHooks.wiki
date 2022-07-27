@@ -1,4 +1,4 @@
-A webhook parameter is a variable that can be included in a webhook payload or URL. This can be either a legacy payload, or a templated payload. Parameters can contain other variables, and resolution will be attempted when the payload is assembled.
+A webhook parameter is a variable that can be included in a webhook payload or URL. This can be either a legacy payload, or a [[templated|WebHook-Templates-:-An-Introduction]] payload. Parameters can contain other variables, and resolution will be attempted when the payload is assembled.
 
 There are three ways to define a parameter:
 - Webhook Project Parameter (recommended)
@@ -23,7 +23,7 @@ They are similar to TeamCity Parameters, but with the following extra features:
 ### TeamCity Build and Project Parameters
 TeamCity Parameters are presented in the TeamCity UI. They're a quick and easy way to create a variable for use in a webhook payload. **Note**: Teamcity parameters are not recommended for storing sensitive values for use with webhooks because the actual value is masked in _Build Finished_ events, and is therefore not available to tcWebHooks.
 
-All TeamCity Parameters are available as webhook variables by referencing their full name, or they can defined with a `webhook.` prefix. For example: the parameter `webhook.url` will be available as both `${url}` and `${webhook.url}`. The value will also be inserted into a map of parameters as `url`.  The map of parameters is really only of historical significance. Early versions of the tcWebHooks plugin simply returned this map as the payload and the prefix was a way of signifying that the url should be in the payload. Since 1.1, tcWebHooks has supported templating, and the payload can be completely managed in that manner. See [[WebHook-Templates-:-An-Introduction]].
+All TeamCity Parameters are available as webhook variables by referencing their full name, or they can defined with a `webhook.` prefix. For example: the parameter `webhook.url` will be available as both `${url}` and `${webhook.url}`. The value will also be inserted into a map of parameters as `url`.  The map of parameters is really only of historical significance. Early versions of the tcWebHooks plugin simply returned this map as the payload and the prefix was a way of signifying that the url should be in the payload. Since 1.1, tcWebHooks has supported templating, and the payload can be completely managed in that manner. See [[WebHook-Templates|WebHook-Templates-:-An-Introduction]].
 
 To create a TeamCity Parameter, edit any project or build configuration and select the Parameters section.
 
