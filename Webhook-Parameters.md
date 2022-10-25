@@ -6,7 +6,7 @@ There are three ways to define a parameter:
 - Webhook configuration `<parameter/>` defined when manually editing a webhook in `plugin-settings.xml`.
 
 ### Webhook Project Parameters
-_Since tcwebhooks 1.2 alpha 8_
+_Since tcwebhooks 1.2 alpha 8_ 
 _Requires TeamCity 2017 or later_
 
 Webhook Project Parameters are a way to define a parameter for a project and are inherited by all sub-projects (unless redeclared).
