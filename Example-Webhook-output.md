@@ -10,7 +10,7 @@ These formats are also available in the 1.1.x.x versions, but WebHook Templates 
 
 For most of the above formats, the output simply the conversion of the Payload object into the relevant format. This does not provide for much customisation of the payload content, and also means that all detail in the payload object is sent to the webhook endpoint. This is mainly historical, as I assumed most endpoints would be custom anyway, but it seems that most people using the tcWebHooks plugin are sending messages to third party endpoints. 
 
-There is some customisation available for adding extra properties to the payload. For more information on adding extra properties, see [Custom Payload Parameters](Custom-Payload-Parameters).
+There is some customisation available for adding extra properties to the payload. For more information on adding extra properties, see [Custom Payload Parameters](WebHook-Parameters).
 
 ## WebHook Templates
 Since the 1.1.x.x there is a new [[template concept|WebHook-Templates-:-An-Introduction]], in which the output is templated by creating a template containing a specific payload. This template can then be used by any webhook configured in TeamCity.
