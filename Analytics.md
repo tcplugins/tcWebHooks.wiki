@@ -1,0 +1,28 @@
+**_Since 1.2.0_**
+
+As the developer of tcWebHooks, I would really appreciate some information on how the plugin is used.
+In version 1.2.0 and later, analytics can be enabled from the WebHook option on the Administration section of TeamCity.
+
+There are two buttons to control statistic collection, and analystics sharing.
+
+### Statistics collection
+This enables a task to run every 60 mins to collect statistics from webhook executions. It then writes them to an xml file in `config/webhook-statistics/`. Some information in the statistics file is generalised. Eg, a url like `https://api.slack.com/hooks/some-token` is converted to `slack.com` when stored. These stats contain the following sorts of values.
+1. The number of webhooks configured, the build events enabled, and the template they are configured to use.
+1. The number of webhook executions, the generalised URL, and the result code returned when the webhook triggered.
+
+The statistics in these files are shown in the admin UI on the graph in the **WebHook Execution History Statistics** section.
+
+### Analytics sharing
+The data in the statitics files is then hashed so as to obscure any private information. The salt used to hash the values is created in one of two ways.
+1. The salt used to encrypt the Server UUID is the same every time. This means that the hashed UUID will be the same everytime, and can be used to filter out duplicate analytics from the same instance. I have no interest in what your TeamCity UUID really is, I just want a way to avoid duplicated data from the same instance on the same date.
+1. The salf used to encrypt all other data in the analytics message is hashed using a different salt on every invocation. This prevents the use of rainbow tables to analyse the statistics sent for URLs or template names. The intention is so make the data so expensive to brute force, that I will only attempt to determine common urls like Slack or Teams and known templateIds (eg, those bundled with tcWebHooks).
+
+Please consider enabling the Analytics sharing option.
+
+### What do I gain from the analytics?
+I hope to determine the following data.
+1. Common URLs for which webhook are used. eg, Slack, Teams, etc.
+1. Which bundled templates are most commonly used.
+1. Whether users use the bundled templates, modify them or create their own
+1. Common return codes. Eg, if the analytics are showing 999 errors, I might have a bug. 
+1. Roughly how many webhooks are configured, and how many webhook POSTs are undertaken.
