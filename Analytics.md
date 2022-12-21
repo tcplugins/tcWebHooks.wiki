@@ -15,13 +15,13 @@ The statistics in these files are shown in the admin UI on the graph in the **We
 ### Analytics sharing
 The data in the statitics files is then hashed so as to obscure any private information. The salt used to hash the values is created in one of two ways.
 1. The salt used to encrypt the Server UUID is the same every time. This means that the hashed UUID will be the same everytime, and can be used to filter out duplicate analytics from the same instance. I have no interest in what your TeamCity UUID really is, I just want a way to avoid duplicated data from the same instance on the same date.
-1. The salf used to encrypt all other data in the analytics message is hashed using a different salt on every invocation. This prevents the use of rainbow tables to analyse the statistics sent for URLs or template names. The intention is so make the data so expensive to brute force, that I will only attempt to determine common urls like Slack or Teams and known templateIds (eg, those bundled with tcWebHooks).
+1. The salt used to encrypt all other string data in the analytics message is hashed using a different salt on every invocation. This prevents the use of rainbow tables to analyse the statistics sent for URLs or template names. The intention is so make the data so expensive to brute force, that I will only attempt to determine common urls like Slack or Teams and known templateIds (eg, those bundled with tcWebHooks).
 
 Please consider enabling the Analytics sharing option.
 
 ### What do I gain from the analytics?
 I hope to determine the following data.
-1. Common URLs for which webhook are used. eg, Slack, Teams, etc.
+1. Common generalised URLs for which webhook are used. eg, Slack, Teams, etc.
 1. Which bundled templates are most commonly used.
 1. Whether users use the bundled templates, modify them or create their own
 1. Common return codes. Eg, if the analytics are showing 999 errors, I might have a bug. 
