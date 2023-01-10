@@ -19,6 +19,8 @@ The data in the statistics files is then hashed so as to obscure any private inf
 
 Please consider enabling the Analytics sharing option.
 
+> Note: No payload content, variables or full URLs are shared in the analytics data.
+
 ### What do I gain from the analytics?
 I hope to determine the following data.
 1. Common generalised URLs for which webhook are used. eg, Slack, Teams, etc.
