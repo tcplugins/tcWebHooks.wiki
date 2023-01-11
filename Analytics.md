@@ -28,3 +28,23 @@ I hope to determine the following data.
 1. Whether users use the bundled templates, modify them or create their own
 1. Common return codes. Eg, if the analytics are showing 999 errors, I might have a bug. 
 1. Roughly how many webhooks are configured, and how many webhook POSTs are undertaken.
+
+##### Build Events
+```mermaid
+flowchart LR;
+    A[Build Runs] --> B[Build Event Triggers WebHook] --> C[WebHook Executes] --> D[Result stored in Memory store];
+    A --> E[Build Event Triggers WebHook] --> F[WebHook Executes] --> G[Result stored in Memory store];
+
+```
+
+##### Scheduled Task (Hourly or on TeamCity shutdown)
+```mermaid
+flowchart LR;
+    H[New events fetched from Memory store] --> I[URLs are generalised] --> J[Events are normalised] --> K[Normalised statistics written to disk];
+```
+
+##### Scheduled Task Daily
+```mermaid
+flowchart LR;
+    P[Statistics loaded from disk] --> O{5 days of stats to report} -- No --> Q[Finish];
+    O -- Yes --> R[Hash data] --> S[Report Analytics] --> T[Mark as reported] --> Q
