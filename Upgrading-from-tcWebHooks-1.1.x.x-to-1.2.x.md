@@ -21,8 +21,8 @@
   - NV Pairs - `application/x-www-form-urlencoded`. This is the format that web forms are POST'd in. 
   - XML - `text/xml`
   
-- Improved UI for displaying WebHooks, Templates and Parameters
-   - When editing a Project in TeamCity, the tab was renamed from "WebHooks" to "WebHooks & Templates" because it now lists Webhook configurations, project templates and project WebHook parameters.
+### Improved UI for displaying WebHooks, Templates and Parameters
+  - When editing a Project in TeamCity, the tab was renamed from "WebHooks" to "WebHooks & Templates" because it now lists Webhook configurations, project templates and project WebHook parameters.
   - Shows a count of WebHooks, Templates and Parameters inherited from higher level projects.
   - Shows details of WebHooks, Templates and Parameters in the current project.
   ![image](https://user-images.githubusercontent.com/88687/215998387-fcdb1b5d-cff0-4b5b-9617-b2a589f62287.png)
