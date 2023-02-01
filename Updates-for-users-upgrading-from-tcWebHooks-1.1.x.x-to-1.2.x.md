@@ -8,7 +8,7 @@
   
   The full list of build events now supported is:
 
-    ![image](https://user-images.githubusercontent.com/88687/215606837-1688b6e9-e07c-4abf-8ecb-859d10938d5f.png)
+  ![image](https://user-images.githubusercontent.com/88687/215606837-1688b6e9-e07c-4abf-8ecb-859d10938d5f.png)
 
 ### Project Templates and WebHook Parameters
 - A new type of template and webhook variable can be created called a `Webhook Parameter`. See the [Webhook-Parameters](Webhook-Parameters) for more information
@@ -29,7 +29,6 @@
 
  
 ### Headers, Filters and Parameters editable in the UI
-
   ![image](https://user-images.githubusercontent.com/88687/215998777-8410339a-acf6-4554-8281-0159296ce6d9.png)
 
 ### Auto-Generated tags (classification)
