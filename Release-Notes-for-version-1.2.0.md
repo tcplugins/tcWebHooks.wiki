@@ -1,3 +1,5 @@
+This page highlights the main changes since version 1.1.x.x of the tcWebHooks TeamCity plugin.
+It is intended to give an overview of features for users who have not been part of the alpha and release candidate evaluation.
 
 ###  Support for number of new build events has been added.
   - _Build Added to Queue_
@@ -42,10 +44,10 @@
 
   ![image](https://user-images.githubusercontent.com/88687/216000774-a5014c3f-5dc5-4a56-bb6e-080dd0cfc294.png)
 
-### Secure values support #53 
+### Secure values support 
   WebHook Project Parameters marked as "password" are now externalised into TeamCity's secure storage and are stored outside of VCS the project config is synchronised with VCS. See [Hiding sensitive values](https://github.com/tcplugins/tcWebHooks/wiki/Hiding-Sensitive-Values-In-WebHook-Configuration)
 
-### Added a new "Build Step" called "WebHook Service Message Sender"  #179
+### Added a new "Build Step" called "WebHook Service Message Sender" 
   Add a build step to your build which triggers webhooks with the "Service Message Received" event enabled.
   Note: it's also possible to fire the "Service Message Received" event by printing `##teamcity[sendWebhook]` to stdout during the build.
 
@@ -53,7 +55,7 @@
   Recent versions of TeamCity no longer include a jar that conflicts with the tcWebHooks REST API.
   This change no longer requires the check to run if the version of TeamCity 2021.0 or newer.
 
-### Add ability to mark a property as "forced resolve" #26 #193  
+### Add ability to mark a property as "forced resolve"
   Certain teamcity variables are not resolved until after the "changes loaded" event in the build lifecycle.
   Marking a WebHook Project Parameter as "forced resolve" asks TeamCity to resolve the variable earlier if it can.
   
