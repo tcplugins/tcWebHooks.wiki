@@ -41,3 +41,65 @@
 - Support for sharing WebHooks analytics with tcWebHooks developers (defaults to off).
 
   ![image](https://user-images.githubusercontent.com/88687/216000774-a5014c3f-5dc5-4a56-bb6e-080dd0cfc294.png)
+
+### Secure values support #53 
+  WebHook Project Parameters marked as "password" are now externalised into TeamCity's secure storage and are stored outside of VCS the project config is synchronised with VCS. See [Hiding sensitive values](https://github.com/tcplugins/tcWebHooks/wiki/Hiding-Sensitive-Values-In-WebHook-Configuration)
+
+### Added a new "Build Step" called "WebHook Service Message Sender"  #179
+  Add a build step to your build which triggers webhooks with the "Service Message Received" event enabled.
+  Note: it's also possible to fire the "Service Message Received" event by printing `##teamcity[sendWebhook]` to stdout during the build.
+
+### Skip REST-API jar checking for recent TC versions
+  Recent versions of TeamCity no longer include a jar that conflicts with the tcWebHooks REST API.
+  This change no longer requires the check to run if the version of TeamCity 2021.0 or newer.
+
+### Add ability to mark a property as "forced resolve" #26 #193  
+  Certain teamcity variables are not resolved until after the "changes loaded" event in the build lifecycle.
+  Marking a WebHook Project Parameter as "forced resolve" asks TeamCity to resolve the variable earlier if it can.
+  
+### Improve WebHook variables
+  Added *$buildStatusSakuraUrl* variable which points to the URL of the build in the new experimental UI.
+  Updated *$buildStatusUrl* to use build External ID, rather than Internal ID. using the internal ID would sometimes redirect to main page in teamcity rather than the specific build (mainly when you had to login as part of the UI flow).
+
+### Updated libraries
+   Guava, httpClient, Velocity Template Engine
+
+### WebHook History improvements
+
+Add separate Atomic Integer counters for history event types. Previously they were calculated from the store items on page load.
+Prevent concurrency issues when updating the history store under heavy load.
+Update wording of history page to better indicate that the counters are separate from history store.
+On history page default to viewType "All" if no query string event type is present in URL.
+Support capital OK. The pagination of "OK" events was reverting to "All" events when using the paging links.
+
+### Add project audit events when WebHooks are edited
+
+Editing webhooks now shows with a comment in the project audit log. When using a project with VCS versioned settings the comments show up in the VCS commit log.
+
+### Don't hide build specific webhooks on project tab - UX improvement
+
+Previously webhooks assigned to just one build would not appear on the project webhook list.
+This change shows all webhooks in a project, and indicates the number of builds configured.
+
+### Add support for variables in Authentication values
+
+Allows the values for Authenticator implementations to be resolved
+from webhook variables. It uses the templating engine specified by the
+template type.
+
+### Add support for NTLM Authentication
+
+Newer versions of Apache HTTP Client (the library used by tcWebHooks) support NTLM authentication.
+Please test and give any feedback.
+
+### Listen for "mark as successful/failed" messages and send buildFinished
+
+If a build result is "marked as successful" or "marked as failed" from within the TeamCity UI (by a user), the build event will trigger a webhook buildFinished event, and send the applicable "fixed/success/failed/broken" payload.
+
+### Template Import and Export
+
+It now possible to export a template to a JSON file, and import it to another teamcity instance. This has been possible via the REST API since tcWebHooks 1.1, but now there is UI to accomplish this.
+
+### Improved support for Responsibility events
+
+The Responsibility event handling has been re-written to better support all the varying responsibility events that TeamCity generates. This should greatly improve support for these events.
