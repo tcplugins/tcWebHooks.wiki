@@ -1,6 +1,6 @@
 
 
-> **NOTE**: The tcWebHooks plugin version 1.2.0 is not downloading correctly from the JetBrains TeamCity plugin Marketplace at the moment (Feb 4th, 2023)
+> **NOTE**: The tcWebHooks plugin version 1.2.0 is not downloading correctly from the JetBrains TeamCity plugin Marketplace at the moment (Feb 4th, 2023).
 > It can be downloaded from [the releases page here on Github](https://github.com/tcplugins/tcWebHooks/releases).
 
 
