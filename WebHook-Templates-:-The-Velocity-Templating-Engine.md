@@ -92,3 +92,22 @@ Note: This makes use of the new _build_, _project_ and _buildType_ objects since
     "buildResult" : "${buildResult}"
 }
 ```
+
+#### Print test details for mute/unmute as JSON
+Note: This relies on the TestMuted and TestUnMuted event support in v1.2.3
+```
+{
+    "event": "$buildEventType",
+    "tests": [
+#foreach( $entry in $mutedOrUnmutedTests.entrySet() )##
+#foreach( $test in $entry.value )##
+      {
+        "name": "#escapejson($test.name)",
+        "id": "$test.testNameId",
+        "user": "$entry.key.mutingUser.username"
+      }#if( $foreach.hasNext ),#end
+#end
+#end
+    ]
+}
+```
