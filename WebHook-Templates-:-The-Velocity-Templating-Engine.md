@@ -22,13 +22,13 @@ Velocity allows additional commands to be added by way of Velocity Directives. T
 ### Velocity templating examples
 
 #### Get the 7 digit githash from a 32 digit commit hash
-```
+```velocity
 #substr($build_vcs_number,0,7,32)
 ```
 
 #### Iterate over a change set in a loop
 Uses a Velocity macro.
-```
+```velocity
 ## Define macro called "showchanges"
 #macro( showchanges $mychanges)
   #if ( $mychanges.size() > 0 ) 
@@ -44,7 +44,7 @@ Uses a Velocity macro.
 
 #### Print test counts and then list all Ignored Tests
 Note: This makes use of the new _build_, _project_ and _buildType_ objects since 1.2.0-alpha3
-```
+```velocity
 ## Create a variable to hold the result of build.getFullStatistics()
 #set ($buildStatistics = $build.fullStatistics)
 
@@ -59,7 +59,7 @@ Note: This makes use of the new _build_, _project_ and _buildType_ objects since
 #### Print the build's statistics.
 These are typically items like code coverage, etc.
 Note: This makes use of the new _build_, _project_ and _buildType_ objects since 1.2.0-alpha3
-```
+```velocity
 ## Create a variable to hold the result of build.getStatisticValues()
 #set ($statsValues = $build.statisticValues)
 
@@ -74,7 +74,7 @@ Note: This makes use of the new _build_, _project_ and _buildType_ objects since
 #### Print all Ignored tests as JSON
 This could be modified to print failed tests, or all tests.
 Note: This makes use of the new _build_, _project_ and _buildType_ objects since 1.2.0-alpha3
-```
+```velocity
 #set ($buildStatistics = $build.fullStatistics)
 {
     "buildName": "${buildType.name}",
@@ -95,7 +95,7 @@ Note: This makes use of the new _build_, _project_ and _buildType_ objects since
 
 #### Print test details for mute/unmute as JSON
 Note: This relies on the TestMuted and TestUnMuted event support in v1.2.3
-```
+```velocity
 {
     "event": "$buildEventType",
     "tests": [
