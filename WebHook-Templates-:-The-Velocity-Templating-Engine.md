@@ -94,7 +94,7 @@ Note: This makes use of the new _build_, _project_ and _buildType_ objects since
 ```
 
 #### Print test details for mute/unmute as JSON
-Note: This relies on the TestMuted and TestUnMuted event support in v1.2.3
+Note: This relies on the TestMuted and TestUnMuted event support in v1.2.3 and v2.0.0rc2
 ```velocity
 {
     "event": "$buildEventType",
