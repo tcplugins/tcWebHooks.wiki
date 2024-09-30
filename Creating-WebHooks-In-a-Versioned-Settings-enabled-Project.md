@@ -3,13 +3,13 @@ When we store our project settings with `Versioned Settings` enabled, we tend to
 1. Settings are stored in VCS and TeamCity is allowed to update VCS when changes occur in the UI.
 2. Settings are stored in VCS and TeamCity does not update the VCS when changes occur in the UI.
 
-### TeamCity is allowed to update VCS when changes occur in the UI
+## TeamCity is allowed to update VCS when changes occur in the UI
 In this scenario, the following setting is enabled in the Versioned Settings section of the project configuration.
 ![image](https://github.com/user-attachments/assets/8eb1ca10-9b34-493c-bcbf-ea1434667cf0)
 
 TeamCity will attempt to make commits to the repository whenever a change is made in the UI. I have had some success with this method, but have found that occasionally TeamCity will miss updates and fail to commit them to the VCS. I send to watch the logs for `teamcity-versioned-settings.log` or the updates in the `Versioned Settings` page.
 
-### TeamCity does not update the VCS when changes occur in the UI
+## TeamCity does not update the VCS when changes occur in the UI
 This seems to be the recommended way to manage settings from a Versioned Settings project. Possibly due to the issues mentioned above.
 However, tcWebHooks does not currently support this very well. :-( This will be fixed in version 3.0 of tcWebHooks.
 
@@ -18,12 +18,12 @@ In version 2.x.x we have the following known issues.
 2. Editing webhooks in the VCS is possible, but isn't very user friendly.
 3. Webhooks edited in the VCS that don't have ID values will be recreated on every VCS commit, and only the latest one will work correctly. These are referred to in [issue #246](https://github.com/tcplugins/tcWebHooks/issues/246) as "ghost webhooks".
 
-### Editing webhooks in the VCS (tcWebHooks 2.x.x)
+## Editing webhooks in the VCS (tcWebHooks 2.x.x)
 tcWebHooks stores the webhook configurations in the `plugin-settings.xml` file. In a Kotlin VCS project, this file is stored in the following locations.
 - `.teamcity/pluginData/_Self/plugin-settings.xml` - when the webhook is configured for the project that has VCS settings enabled.
 - `.teamcity/pluginData/VcsSubProject0001/plugin-settings.xml` - when the webhook is configured for a subproject of the project that has VCS settings enabled. In this example, the project's Project ID is `VcsSubProject0001`.
 
-##### Edit, then Copy and Paste 
+### Edit, then Copy and Paste 
 It's possible to edit or create a webhook, find the settings and copy them to the file inside the VCS and paste it in.
 
 Once edited from the UI, the `plugin-settings.xml` file is located on the server in the `BuildServer/config/projects/ProjectIdentifer/pluginData/plugin-settings.xml`. See screenshot below.
@@ -36,7 +36,7 @@ Clicking the file allows previewing, or downloading the file.
 
 The file can be simply downloaded and saved into the relevant location in the configuration repository. For example into `.teamcity/pluginData/_Self/plugin-settings.xml`
 
-##### Edit the file by hand
+### Edit the file by hand
 The other way to add or edit a webhook is to edit the `plugin-settings.xml` file directly. The file is XML and contains all settings for all plugins that use the (now old) pluagin-settings format.
 
 The following is an example XML file
