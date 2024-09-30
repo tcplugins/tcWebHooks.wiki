@@ -1,7 +1,7 @@
 When we store our project settings with `Versioned Settings` enabled, we tend to maintain our settings in Kotlin or XML format in a VCS repository. There are a couple scenarios here to discuss.
 
 1. Settings are stored in VCS and TeamCity is allowed to update VCS when changes occur in the UI.
-2. Settings are stored in VCS and TeamCity does not update the VCS when changes occur in the UI.
+2. Settings are stored in VCS and TeamCity is not permitted to update the VCS when changes occur in the UI.
 
 ## TeamCity is allowed to update VCS when changes occur in the UI
 In this scenario, the following setting is enabled in the Versioned Settings section of the project configuration.
@@ -9,7 +9,7 @@ In this scenario, the following setting is enabled in the Versioned Settings sec
 
 TeamCity will attempt to make commits to the repository whenever a change is made in the UI. I have had some success with this method, but have found that occasionally TeamCity will miss updates and fail to commit them to the VCS. I tend to watch the logs for `teamcity-versioned-settings.log` or the updates in the `Versioned Settings` page to be sure that the change has been applied. If no change is committed, try editing the webhook in the UI and saving it again.
 
-## TeamCity does not update the VCS when changes occur in the UI
+## TeamCity is not permitted to update the VCS when changes occur in the UI
 This seems to be the recommended way to manage settings from a Versioned Settings project. Possibly due to the issues mentioned above.
 However, tcWebHooks does not currently support this very well. :-( This will be fixed in version 3.0 of tcWebHooks.
 
