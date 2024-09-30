@@ -23,7 +23,7 @@ tcWebHooks stores the webhook configurations in the `plugin-settings.xml` file. 
 - `.teamcity/pluginData/_Self/plugin-settings.xml` - when the webhook is configured for the project that has VCS settings enabled.
 - `.teamcity/pluginData/VcsSubProject0001/plugin-settings.xml` - when the webhook is configured for a subproject of the project that has VCS settings enabled. In this example, the project's Project ID is `VcsSubProject0001`.
 
-### Edit, then Copy and Paste 
+### Edit then Download, or Edit and then Copy and Paste 
 It's possible to edit or create a webhook, find the settings and copy them to the file inside the VCS and paste it in.
 
 Once edited from the UI, the `plugin-settings.xml` file is located on the server in the `BuildServer/config/projects/ProjectIdentifer/pluginData/plugin-settings.xml`. See screenshot below.
