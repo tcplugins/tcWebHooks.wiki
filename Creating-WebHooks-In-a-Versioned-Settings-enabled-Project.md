@@ -29,3 +29,64 @@ It's possible to edit or create a webhook, find the settings and copy them to th
 Once edited from the UI, the `plugin-settings.xml` file is located on the server in the `BuildServer/config/projects/ProjectIdentifer/pluginData/plugin-settings.xml`. See screenshot below.
 
 ![image](https://github.com/user-attachments/assets/d3bc4ee5-f7c4-49a2-ae02-d7d336049ea8)
+
+Clicking the file allows previewing, or downloading the file.
+
+![image](https://github.com/user-attachments/assets/8fee1c10-92a0-4753-a877-6e0eeed223ac)
+
+The file can be simply downloaded and saved into the relevant location in the configuration repository. For example into `.teamcity/pluginData/_Self/plugin-settings.xml`
+
+##### Edit the file by hand
+The other way to add or edit a webhook is to edit the `plugin-settings.xml` file directly. The file is XML and contains all settings for all plugins that use the (now old) pluagin-settings format.
+
+The following is an example XML file
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+	<webhooks enabled="true">
+		<webhook url="http://localhost:58001/auth/200" enabled="true"
+			template="legacy-json">
+			<states>
+				<state type="buildStarted" enabled="true" />
+				<state type="changesLoaded" enabled="true" />
+				<state type="beforeBuildFinish" enabled="true" />
+				<state type="buildFinished" enabled="true" />
+				<state type="buildBroken" enabled="false" />
+				<state type="buildInterrupted" enabled="true" />
+				<state type="buildSuccessful" enabled="true" />
+				<state type="buildFixed" enabled="false" />
+				<state type="buildFailed" enabled="true" />
+				<state type="responsibilityChanged" enabled="true" />
+			</states>
+			<parameters>
+				<param name="color" value="red" />
+				<param name="notify" value="1" />
+				<param name="branchName" value="${branchDisplayName}"
+					secure="false" included-in-legacy-payloads="true"
+					force-resolve-teamcity-variable="true" template-engine="VELOCITY" />
+			</parameters>
+			<auth type="bearer" enabled="true" preemptive="true">
+				<auth-parameters>
+					<param name="bearer" value="${test.thing1}" />
+				</auth-parameters>
+			</auth>
+			<headers>
+				<header name="zxc" value="zxczxczxcxzc" />
+			</headers>
+			<trigger-filters>
+				<filter value="${branchDisplayName}" regex="^master$"
+					enabled="true" />
+				<filter value="${buildInternalTypeId}" regex="^bt\d$"
+					enabled="true" />
+			</trigger-filters>
+			<build-types enabled-for-all="false"
+				enabled-for-subprojects="true">
+				<build-type id="bt1" />
+				<build-type id="bt2" />
+			</build-types>
+		</webhook>
+	</webhooks>
+</settings>
+
+```
