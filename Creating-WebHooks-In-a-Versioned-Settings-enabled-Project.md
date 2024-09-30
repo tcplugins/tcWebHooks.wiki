@@ -71,8 +71,8 @@ The following is an example XML file showing just webhooks. Note: It is possible
 	<param name="color" value="red" />
 	<param name="notify" value="1" />
 	<param name="branchName" value="${branchDisplayName}"
-					secure="false" included-in-legacy-payloads="true"
-					force-resolve-teamcity-variable="true" template-engine="VELOCITY" />
+               secure="false" included-in-legacy-payloads="true"
+               force-resolve-teamcity-variable="true" template-engine="VELOCITY" />
       </parameters>
       <auth type="bearer" enabled="true" preemptive="true">
         <auth-parameters>
