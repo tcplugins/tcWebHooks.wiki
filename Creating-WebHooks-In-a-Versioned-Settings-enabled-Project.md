@@ -45,7 +45,8 @@ The following is an example XML file showing just webhooks. Note: It is possible
 <?xml version="1.0" encoding="UTF-8"?>
 <settings>
   <webhooks enabled="true">
-    <webhook id="VCSProjectTop_WebHook_01" url="http://localhost:8111/webhooks/endpoint.html?project=VCSProjectTop" enabled="true" template="legacy-xml" hide-secure-values="true">
+    <webhook id="VCSProjectTop_WebHook_01" enabled="true" template="legacy-xml" hide-secure-values="true"
+             url="http://localhost:8111/webhooks/endpoint.html?project=VCSProjectTop">
       <states>
         <state type="buildAddedToQueue" enabled="false" />
         <state type="buildRemovedFromQueue" enabled="false" />
