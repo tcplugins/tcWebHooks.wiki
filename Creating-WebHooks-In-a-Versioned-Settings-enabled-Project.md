@@ -30,16 +30,16 @@ Once edited from the UI, the `plugin-settings.xml` file is located on the server
 
 ![image](https://github.com/user-attachments/assets/d3bc4ee5-f7c4-49a2-ae02-d7d336049ea8)
 
-Clicking the file allows previewing, or downloading the file.
+Clicking the file allows previewing and downloading the file.
 
 ![image](https://github.com/user-attachments/assets/8fee1c10-92a0-4753-a877-6e0eeed223ac)
 
-The file can be simply downloaded and saved into the relevant location in the configuration repository. For example into `.teamcity/pluginData/_Self/plugin-settings.xml`
+The file can be simply downloaded and saved into the relevant location in the configuration repository. For example into `.teamcity/pluginData/_Self/plugin-settings.xml`. Alternatively, the contents of the file (or just part of the file) can be copied and pasted into the plugin-settings.xml file in the VCS settings repo and committed.
 
 ### Edit the file by hand
-The other way to add or edit a webhook is to edit the `plugin-settings.xml` file directly. The file is XML and contains all settings for all plugins that use the (now old) pluagin-settings format.
+The other way to add or edit a webhook is to edit the `plugin-settings.xml` file directly in the VCS repo. The file is XML and contains all settings for all plugins that use the (now old) plugin-settings format.
 
-The following is an example XML file
+The following is an example XML file showing just webhooks. Note: It is possible that other plugins could be using this file too, however most plugins appear to have migrated to the new style of saving settings known a ProjectFeatures. This is planned for tcWebHooks version 3.x.x
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
