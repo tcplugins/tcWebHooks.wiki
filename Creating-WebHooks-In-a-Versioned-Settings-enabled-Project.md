@@ -7,7 +7,7 @@ When we store our project settings with `Versioned Settings` enabled, we tend to
 In this scenario, the following setting is enabled in the Versioned Settings section of the project configuration.
 ![image](https://github.com/user-attachments/assets/8eb1ca10-9b34-493c-bcbf-ea1434667cf0)
 
-TeamCity will attempt to make commits to the repository whenever a change is made in the UI. I have had some success with this method, but have found that occasionally TeamCity will miss updates and fail to commit them to the VCS. I send to watch the logs for `teamcity-versioned-settings.log` or the updates in the `Versioned Settings` page.
+TeamCity will attempt to make commits to the repository whenever a change is made in the UI. I have had some success with this method, but have found that occasionally TeamCity will miss updates and fail to commit them to the VCS. I tend to watch the logs for `teamcity-versioned-settings.log` or the updates in the `Versioned Settings` page to be sure that the change has been applied. If no change is committed, try editing the webhook in the UI and saving it again.
 
 ## TeamCity does not update the VCS when changes occur in the UI
 This seems to be the recommended way to manage settings from a Versioned Settings project. Possibly due to the issues mentioned above.
