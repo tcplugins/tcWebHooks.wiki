@@ -12,6 +12,7 @@
 * [[Specifying-the-maximum-files-listed-in-a-change-set]]
 * [[Hiding-Sensitive-Values-In-WebHook-Configuration]]
 * [[Creating-WebHooks-In-a-Versioned-Settings-enabled-Project]]
+* [[Waiting-for-Build-Statistics-to-be-published]]
 
 ##  Adding/Editing Templates
 * [[WebHook-Templates-:-An-Introduction]]
