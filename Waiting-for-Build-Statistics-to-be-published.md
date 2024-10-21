@@ -24,7 +24,6 @@ It then listens for any `statisticValuePublished` events and adds them to the ca
 
 #### Completion Criteria
 - The build has completed and all `requiredBuildStatistics` have been received by the cache.
-- The build has completed and it has been `event-quiet-period` seconds since the last build statistic was received by the cache.
 - It has been `failure-timeout` seconds since the build was registered for interest.
 
 ## Enabling Build Statistics collation
