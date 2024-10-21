@@ -27,11 +27,16 @@ It then listens for any `statisticValuePublished` events and adds them to the ca
 - It has been `failure-timeout` seconds since the build was registered for interest.
 
 ## Enabling Build Statistics collation
+For this to be enabled, we need two settings:
+1. The Build Statistics Collator service to be started
+   This is a setting that needs to be set once for all builds on TeamCity.
+2. WebHooks configured to `waitForBuildStatistics`.
+   This is configured for each webhook that must collate statistics before sending the webhook for the build finished states.
 
 ### Starting the Build Statistics Collator service
 Running the collator takes extra resources. It stores details about the build, stores the build statistics, and runs a dedicated thread that checks constantly to see if new statistics need to be collated and notified.
 
-Therefore, the function must be explicitly enabled and teamcity must be restarted for the configuration to be enabled.
+Therefore, the function must be explicitly enabled and teamcity must be restarted for the service to be started.
 The following configuration must be added to the `main-config.xml` file on the TeamCity server before restarting TeamCity. 
 
 #### Example minimal configuration
@@ -54,3 +59,6 @@ The following configuration must be added to the `main-config.xml` file on the T
 | `enabled`         | `false`       | Enables the collator engine and starts the running thread | 
 | `check-interval`  | `10`          | Interval in seconds to repeatedly check for work and to then collate any outstanding statistics |
 | `failure-timeout` | `600`         | Time in seconds to wait from when the build was registered for interest until checking is abandoned |
+
+## Configuring WebHooks to `waitForBuildStatistics`
+TODO
