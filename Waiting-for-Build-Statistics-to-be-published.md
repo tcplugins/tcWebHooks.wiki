@@ -62,6 +62,10 @@ The following configuration must be added to the `main-config.xml` file on the T
 
 ## Configuring WebHooks to `waitForBuildStatistics`
 Then we configure specific webhooks to collate statistics, and wait until all the requested statistics have been assembled.
-When editing a webhook add at least the following two Parameters
+When editing a webhook add at least the following two Parameters.
+- `waitForBuildStatistics`
+  This can be any value. It just must be configured as a paramter
+- `requiredBuildStatistics`
+  A comma separated list of statistics names that must be published before the webhook will trigger. Don't include spaces, and make sure the case is correct (they are case-sensitive)
 
-![image](https://github.com/user-attachments/assets/5bb6a6b2-c4e3-4a9e-b912-c08b7e25ef66)
+![image](https://github.com/user-attachments/assets/4c1b5121-7d74-4409-bddc-f6e9c37b5ecd)
