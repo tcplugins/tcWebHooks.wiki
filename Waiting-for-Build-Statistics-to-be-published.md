@@ -55,7 +55,7 @@ The following configuration must be added to the `main-config.xml` file on the T
 #### Example full configuration
 ```xml
   <webhooks>
-	<build-statistics-collator enabled="true" check-interval="10" failure-timeout="3600" /> 
+	<build-statistics-collator enabled="true" check-interval="10" build-completed-timeout="300" failure-timeout="3600" /> 
   </webhooks>
 ```
 
@@ -64,7 +64,8 @@ The following configuration must be added to the `main-config.xml` file on the T
 |-------------------|---------------|-------------|
 | `enabled`         | `false`       | Enables the collator engine and starts the running thread | 
 | `check-interval`  | `10`          | Interval in seconds to repeatedly check for work and to then collate any outstanding statistics |
-| `failure-timeout` | `3600`         | Time in seconds to wait from when the build was registered for interest until checking is abandoned |
+| `build-completed-timeout` | `300` | Time in seconds to wait after the build completes or last statistic received until checking is abandoned |
+| `failure-timeout` | `3600`        | Time in seconds to wait from when the build was started until checking is abandoned |
 
 ## Configuring WebHooks to `waitForBuildStatistics`
 Then we configure specific webhooks to collate statistics, and wait until all the requested statistics have been assembled.  
@@ -73,5 +74,9 @@ When editing a webhook add at least the following two Parameters:
   This can be any value. It just must be configured as a paramter
 - `requiredBuildStatistics`  
   A comma separated list of statistics names that must be published before the webhook will trigger. Don't include spaces, and make sure the case is correct (they are case-sensitive)
+- `buildStatisticsFailureTimeout`  
+  Override the global `failure-timeout` value above.
+- `buildStatisticsBuildCompletedTimeout`  
+  Override the global `build-completed-timeout` value above.
 
 ![image](https://github.com/user-attachments/assets/4c1b5121-7d74-4409-bddc-f6e9c37b5ecd)
