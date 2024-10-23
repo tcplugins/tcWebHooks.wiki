@@ -74,6 +74,8 @@ When editing a webhook add at least the following two Parameters:
   This can be any value. It just must be configured as a paramter
 - `requiredBuildStatistics`  
   A comma separated list of statistics names that must be published before the webhook will trigger. Don't include spaces, and make sure the case is correct (they are case-sensitive)
+
+The following parameters can also be defined. They are used if we want to override the global values for a single webhook.
 - `buildStatisticsFailureTimeout`  
   Override the global `failure-timeout` value above.
 - `buildStatisticsBuildCompletedTimeout`  
