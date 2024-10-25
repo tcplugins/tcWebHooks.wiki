@@ -37,13 +37,13 @@ Note: Once one of the following criteria are met, the cache will be cleaned up a
 
 Referring to the above diagram, the numbers correspond to the items below:
 1. The webhook either has no `requiredBuildStatistics` defined or all `requiredBuildStatistics` have been published. As soon as the build finishes the webhook will execute.
-2. The webhook has `requiredBuildStatistics` defined and they had not all be published when the build completed. At this point the build has finished and then any `requiredBuildStatistics` have also been published. This is the main use case for this feature.
+2. The webhook has `requiredBuildStatistics` defined but they had not all been published when the build completed. At this point the build has finished and then any `requiredBuildStatistics` have also been published. This is the main use case for this feature.
 3. The build has finished, but not all `requiredBuildStatistics` have been published. No further build statistics have been published since the build completed and `BuildCompletedTimeout` seconds has elapsed since the build completed.
 4. The build has finished, but not all `requiredBuildStatistics` have been published. Some further build statistics have been published since the build completed and `BuildCompletedTimeout` seconds has elapsed since the last build statistic was published.
-5. This is when none of the above criteria have been met and is used to clean up the cache of any outstanding listeners. The there are two likely causes for this event to be triggered.    
+5. This is when none of the above criteria have been met and is used to clean up the cache of any outstanding listeners. There are two likely causes for this event to be triggered.    
    (a) The buildFinished event was never received from TeamCity. The build may have failed for some unknown reason.  
    (b) The build takes longer than `failureTimeout` seconds to run after the build starts. The default value for `failureTimeout` is one hour.  
-   Note: It is highly unlikely that the webhook will be successfully executed for this criteria because the build instance is not stored in and the cache, and is therefore not available for the webhooks code to process.
+   Note: It is highly unlikely that the webhook will be successfully executed for this criteria because the build instance was not stored in the cache, and is therefore not available for the webhooks code to process.
 
 - The build has completed and all `requiredBuildStatistics` have been received by the cache.
 - It has been `failure-timeout` seconds since the build was registered for interest.
