@@ -68,7 +68,12 @@ The following configuration must be added to the `main-config.xml` file on the T
 #### Example full configuration
 ```xml
   <webhooks>
-	<build-statistics-collator enabled="true" check-interval="10" build-completed-timeout="300" failure-timeout="3600" /> 
+	<build-statistics-collator 
+            enabled="true" 
+            check-interval="10" 
+            build-completed-timeout="300" 
+            failure-timeout="3600" 
+        /> 
   </webhooks>
 ```
 
