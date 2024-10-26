@@ -47,9 +47,9 @@ Referring to the above diagram, the numbers correspond to the items below:
 
 ## Enabling Build Statistics collation
 For this to be enabled, we need two settings:
-1. The Build Statistics Collator service to be started
+1. The Build Statistics Collator service to be started.  
    This is a setting that needs to be set once for all builds on TeamCity.
-2. WebHooks configured to `waitForBuildStatistics`.
+2. WebHooks configured to `waitForBuildStatistics`.  
    This is configured for each webhook that must collate statistics before sending the webhook for the build finished states.
 
 ### Starting the Build Statistics Collator service
