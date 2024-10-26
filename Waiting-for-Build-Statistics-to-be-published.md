@@ -22,7 +22,7 @@ tcWebHooks listens for a `buildFinsihed` event, and uses that to trigger webhook
 If we want the webhook to wait until all the required statistics are published we can enable the Build Statistics Collator.
 
 ## How the Build Statistics Collator works
-The Build Statistics Collator starts a cache to hold published statistics. When a build runs a `beforeBuildFinished` event is emitted by TeamCity when the build has completed but before any cleanup tasks are executed. 
+The Build Statistics Collator starts a cache to hold published statistics and reference to the build once it completes. When a build starts, a `buildStarted` event is emitted by TeamCity. 
 
 tcWebHooks listens for this event, and then checks if a webhook is configured for one of the `buildFinished` states (listed above). If so, the webhook parameters are then checked and if a parameter named `waitForBuildStatistics` is found it registers this build for deferred processing. If a parameter named `requiredBuildStatistics` is found in the webhook configuration, then this is added as meta-data to the cache. The `requiredBuildStatistics` is a comma-delimited list of statistic keys that must be collated.
 
