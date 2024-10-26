@@ -45,9 +45,6 @@ Referring to the above diagram, the numbers correspond to the items below:
    (b) The build takes longer than `failureTimeout` seconds to run after the build starts. The default value for `failureTimeout` is one hour.  
    Note: It is highly unlikely that the webhook will be successfully executed for this criteria because the build instance was not stored in the cache, and is therefore not available for the webhooks code to process.
 
-- The build has completed and all `requiredBuildStatistics` have been received by the cache.
-- It has been `failure-timeout` seconds since the build was registered for interest.
-
 ## Enabling Build Statistics collation
 For this to be enabled, we need two settings:
 1. The Build Statistics Collator service to be started
