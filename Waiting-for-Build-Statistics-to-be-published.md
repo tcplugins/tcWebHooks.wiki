@@ -82,8 +82,8 @@ The following configuration must be added to the `main-config.xml` file on the T
 |-------------------|---------------|-------------|
 | `enabled`         | `false`       | Enables the collator engine and starts the running thread | 
 | `check-interval`  | `10` (10&nbsp;secs)         | Interval in seconds to repeatedly check for work and to then collate any outstanding statistics |
-| `build-completed-timeout` | `300` (5 mins)| Time in seconds to wait after the build completes or last statistic received until checking is abandoned |
-| `failure-timeout` | `3600` (1 hour)       | Time in seconds to wait from when the build was started until checking is abandoned |
+| `build-completed-timeout` | `300` (5&nbsp;mins)| Time in seconds to wait after the build completes or last statistic received until checking is abandoned |
+| `failure-timeout` | `3600` (1&nbsp;hour)       | Time in seconds to wait from when the build was started until checking is abandoned |
 
 ## Configuring WebHooks to `waitForBuildStatistics`
 Then we configure specific webhooks to collate statistics, and wait until all the requested statistics have been assembled.  
