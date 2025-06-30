@@ -3,7 +3,7 @@
 
 Originally, TeamCity supported the configuration of plugins using a `plugin-settings.xml` file for each project. This was an XML file for which the plugin developer had full control over the schema of their plugin's configuration.
 
-Over time, TeamCity started recommending [ProjectFeatures](https://plugins.jetbrains.com/docs/teamcity/storing-plugin-state-and-settings.html#Project-level+Settings) and moving away from `plugin-settings.xml`. However, this format only supports reading and writing to a list of Key/Value pairs.
+Over time, TeamCity started recommending [ProjectFeatures](https://plugins.jetbrains.com/docs/teamcity/storing-plugin-state-and-settings.html#Project-level+Settings) and moving away from `plugin-settings.xml`. However, this format only supports reading and writing to a list of Key/Value pairs. I felt this was a major limitation.
 
 The time has come to migrate to using ProjectFeatures. There are two main reasons:
 - Support for webhooks configuration via KotlinDSL.
