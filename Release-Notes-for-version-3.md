@@ -198,14 +198,14 @@ For most users, our webhooks should be automatically converted from `plugin-sett
 
 The migration tool does the following:
 1. Assembles list of projects
-2. Checks for existing webhookfile in each project's plugins settings directory. 
+2. Checks for existing webhook file in each project's plugins settings directory. 
 3. Read file and check if webhooks are found. 
 4. If webhooks enabled, and webhooks count > 0 
-5. Backup file with name like plugin-settings-tcWebHooks-backup-yyyy-MM-dd_HH-mm-ss.xml from LocalTime. 
+5. Backup file with name like `plugin-settings-tcWebHooks-backup-yyyy-MM-dd_HH-mm-ss.xml` from LocalTime. 
    Do the following for each project with webhooks. 
    - Load old configs. 
    - Iterate over each webhook 
       - call addNewWebHook  
       - remove from WebHookPluginSettings internal map. 
-   - Call persist on each project. This will remove th4e webhook from the previous settings file.
-6. Add a setting to config/internal.properties for teamcity.plugin.tcWebHooks.pluginSettingsToProjectFeaturesMigation=completed
+   - Call persist on each project. This will remove the webhook from the previous settings file.
+6. Add a setting to config/internal.properties for `teamcity.plugin.tcWebHooks.pluginSettingsToProjectFeaturesMigation=completed`
