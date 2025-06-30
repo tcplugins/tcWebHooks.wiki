@@ -194,4 +194,4 @@ project {
 ```
 
 ### Conversion to using Project Features
-For most users, our webhooks should be automatically converted from `plugin-settings.xml` to `project-config.xml`. This process happens the first time the version 3.0.0 plugin starts up.
+For most users, our webhooks should be automatically converted from `plugin-settings.xml` to `project-config.xml`. This process happens the first time the version 3 plugin starts up.
