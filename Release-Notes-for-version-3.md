@@ -195,3 +195,17 @@ project {
 
 ### Conversion to using Project Features
 For most users, our webhooks should be automatically converted from `plugin-settings.xml` to `project-config.xml`. This process happens the first time the version 3 plugin starts up.
+
+The migration tool does the following:
+1. Assembles list of projects
+2. Checks for existing webhookfile in each project's plugins settings directory. 
+3. Read file and check if webhooks are found. 
+4. If webhooks enabled, and webhooks count > 0 
+5. Backup file with name like plugin-settings-tcWebHooks-backup-yyyy-MM-dd_HH-mm-ss.xml from LocalTime. 
+   Do the following for each project with webhooks. 
+   a. Use ReadFrom to load configs. 
+   b. Iterate over each webhook 
+      - call addNewWebHook  
+      - remove from WebHookPluginSettings internal map. 
+   c. Call persist on each project. 
+6. Add a setting to config/internal.properties for teamcity.plugin.tcWebHooks.pluginSettingsToProjectFeaturesMigation=completed
