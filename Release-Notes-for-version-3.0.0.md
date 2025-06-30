@@ -59,3 +59,129 @@ The webhooks node in the `plugin-settings.xml` file looked like this:
 	</webhook>
 </webhooks>
 ```
+
+from tcWebHooks 3.0.0, webhok configurations are now stored in the project's `project-config.xml` as per the following example.
+```xml
+<project>
+    <project-extensions>
+        <extension id="id_532199049" type="tcWebHook">
+            <parameters>
+                <parameter name="webHookId" value="id_532199049"/>
+                <parameter name="url" value="http://localhost:58001/auth/200"/>
+                <parameter name="template" value="legacy-json"/>
+                <parameter name="enabled" value="true"/>
+                <parameter name="buildTypes" value="selectedProjectBuilds"/>
+                <parameter name="subProjectBuilds" value="true"/>
+                <parameter name="buildTypeIds" value="RootProjectId_TcWebHooks,RootProjectId_TcDummyDeb"/>
+                <parameter name="buildStarted" value="enabled"/>
+                <parameter name="changesLoaded" value="enabled"/>
+                <parameter name="buildInterrupted" value="enabled"/>
+                <parameter name="beforeBuildFinish" value="enabled"/>
+                <parameter name="buildSuccessful" value="enabled"/>
+                <parameter name="buildFailed" value="enabled"/>
+                <parameter name="responsibilityChanged" value="enabled"/>
+                <parameter name="triggerFilter_0_value" value="${branchDisplayName}"/>
+                <parameter name="triggerFilter_0_regex" value="^master$"/>
+                <parameter name="triggerFilter_0_enabled" value="true"/>
+                <parameter name="triggerFilter_1_value" value="${buildInternalTypeId}"/>
+                <parameter name="triggerFilter_1_regex" value="^bt\d$"/>
+                <parameter name="triggerFilter_1_enabled" value="true"/>
+                <parameter name="header_0_name" value="zxc"/>
+                <parameter name="header_0_value" value="zxczxczxcxzc"/>
+                <parameter name="parameter_0_name" value="color"/>
+                <parameter name="parameter_0_value" value="red"/>
+                <parameter name="parameter_0_secure" value="false"/>
+                <parameter name="parameter_0_includedInLegacyPayloads" value="true"/>
+                <parameter name="parameter_0_forceResolveTeamCityVariable" value="false"/>
+                <parameter name="parameter_0_templateEngine" value="STANDARD"/>
+                <parameter name="parameter_1_name" value="notify"/>
+                <parameter name="parameter_1_value" value="1"/>
+                <parameter name="parameter_1_secure" value="false"/>
+                <parameter name="parameter_1_includedInLegacyPayloads" value="true"/>
+                <parameter name="parameter_1_forceResolveTeamCityVariable" value="false"/>
+                <parameter name="parameter_1_templateEngine" value="STANDARD"/>
+                <parameter name="parameter_2_name" value="branchName"/>
+                <parameter name="parameter_2_value" value="${branchDisplayName}"/>
+                <parameter name="parameter_2_secure" value="false"/>
+                <parameter name="parameter_2_includedInLegacyPayloads" value="true"/>
+                <parameter name="parameter_2_forceResolveTeamCityVariable" value="true"/>
+                <parameter name="parameter_2_templateEngine" value="VELOCITY"/>
+                <parameter name="bearerToken" value="${test.thing1}"/>
+                <parameter name="authentication" value="bearer"/>
+            </parameters>
+        </extension>
+    </project-extensions>
+</project>
+```
+
+Or, if we're using a KotlinDSL to define our TeamCity project config, we can use the following in `settings.kts`.
+```kotlin
+webHookConfiguration {
+    webHookId = "id_880156851"
+    template = "legacy-json"
+    url = "http://localhost:58001/auth/200"
+    buildTypes = selectedProjectBuilds {
+        subProjectBuilds = true
+        /* Define the specific buildTypes that this webhook should execute for.
+         * There are 3 ways to define a buildType.
+         *
+         *     This function takes an object of type "jetbrains. buildServer. configs. kotlin.BuildType".
+         *     Typically, the buildType will already be defined in this file, and we can just reference it.
+         * buildType(myBuildType)
+         *
+         *     This function takes the id of the BuildType. Again, we already know the buildType config, so
+         *     we can use that by calling toString() on it.
+         * buildTypeId(myBuildType.id.toString())
+         *
+         *     This example calls the same function, but we are hard coding the BuildType's ID string.
+         *     This is the least preferred method as it would need to be updated if the ID changes.
+         * buildTypeId("MyProjectId_MyBuildTypeId")
+         */
+        
+        buildTypeId{"RootProjectId_TcWebHooks"}
+        buildTypeId{"RootProjectId_TcDummyDeb"}
+    }
+    buildStates {
+        buildStarted = true
+        changesLoaded = true
+        buildInterrupted = true
+        beforeBuildFinish = true
+        buildSuccessful = true
+        buildFailed = true
+        responsibilityChanged = true
+    }
+    authentication = bearer {
+        token = "${test.thing1}"
+        preemptive = true
+    }
+    headers {
+        header("zxc", "zxczxczxcxzc")
+    }
+    parameters {
+        parameter(
+            name = "color",
+            value = "red",
+            secure = false,
+            forceResolveTeamCityVariable = false,
+            includedInLegacyPayloads = true,
+            templateEngine = "STANDARD"
+        )
+        parameter(
+            name = "notify",
+            value = "1",
+            secure = false,
+            forceResolveTeamCityVariable = false,
+            includedInLegacyPayloads = true,
+            templateEngine = "STANDARD"
+        )
+        parameter(
+            name = "branchName",
+            value = "${branchDisplayName}",
+            secure = false,
+            forceResolveTeamCityVariable = true,
+            includedInLegacyPayloads = true,
+            templateEngine = "VELOCITY"
+        )
+    }
+}
+```
