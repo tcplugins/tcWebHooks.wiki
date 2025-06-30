@@ -203,9 +203,9 @@ The migration tool does the following:
 4. If webhooks enabled, and webhooks count > 0 
 5. Backup file with name like plugin-settings-tcWebHooks-backup-yyyy-MM-dd_HH-mm-ss.xml from LocalTime. 
    Do the following for each project with webhooks. 
-   a. Use ReadFrom to load configs. 
-   b. Iterate over each webhook 
+   - Load old configs. 
+   - Iterate over each webhook 
       - call addNewWebHook  
       - remove from WebHookPluginSettings internal map. 
-   c. Call persist on each project. 
+   - Call persist on each project. This will remove th4e webhook from the previous settings file.
 6. Add a setting to config/internal.properties for teamcity.plugin.tcWebHooks.pluginSettingsToProjectFeaturesMigation=completed
