@@ -38,8 +38,12 @@ The migration tool does the following:
    - Call persist on each project. This will remove the webhook from the previous settings file.
 6. Add a setting to config/internal.properties for `teamcity.plugin.tcWebHooks.pluginSettingsToProjectFeaturesMigation=completed`
 
+The output from the migration process is written to a file in the BuildServer data folder in the `system` folder.
 
-### Example Migration Report
+![image](https://github.com/user-attachments/assets/a74e7dc2-97df-4a71-a440-85b27dc6e2b8)
+
+
+#### Example Migration Report
 
 ```log
 Starting PluginSettings To ProjectFeatures Migration at 2025-07-01_21-45-48
