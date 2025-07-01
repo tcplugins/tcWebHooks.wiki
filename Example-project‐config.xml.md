@@ -1,4 +1,8 @@
+_Since tcWebHooks 3.0.0-alpha.1_
 
+This example shows how the webhooks stored as Project Features.
+- The [[Example-webhook-in-plugin‐settings.xml]] page shows the same webhook configured using the old format.
+- The [[Example-settings.kts]] page shows the same webhook configured using the tcWebHooks `KotlinDSL`.
 
 ```xml
 <project>
