@@ -1,6 +1,6 @@
 This example shows how the webhooks stored as Kotlin DSL.
 - The [[Example-project‐config.xml]] page shows the same webhook configured using the new Project Features format.
-- The [[Example-settings.kts]] page shows the same webhook configured using the tcWebHooks `KotlinDSL`.
+- The [[Example-webhook-in-plugin‐settings.xml]] page shows the same webhook configured using the old format (before tcWebHooks 3).
 
 ```kotlin
 project {
