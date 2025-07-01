@@ -12,7 +12,7 @@ The time has come to migrate to using ProjectFeatures. There are two main reason
 
 
 ### Goodbye `plugin-settings.xml` File
-The webhooks node in the `plugin-settings.xml` file looked like the example on 
+The webhooks node in the `plugin-settings.xml` file looked like the example on [Example-webhook-in-plugin‐settings.xml]
 
 
 ### Hello `project-config.xml`
