@@ -11,66 +11,13 @@ The time has come to migrate to using ProjectFeatures. There are two main reason
   This one causes clustered TeamCity instances to forget all the WebHooks when a node fails over.
 
 
-### Goodbye `plugin-settings.xml` File
-The webhooks node in the `plugin-settings.xml` file looked like the example on [Example-webhook-in-plugin‐settings.xml]
+### Goodbye `plugin-settings.xml`. Hello `project-config.xml`
+The webhooks node in the `plugin-settings.xml` file previously looked like the [[example webhook in plugin-settings.xml|Example-webhook-in-plugin‐settings.xml]]. 
 
-
-### Hello `project-config.xml`
-Since tcWebHooks 3.0.0, webhook configurations are now stored in the project's `project-config.xml` as per the following example.
+Since tcWebHooks 3.0.0, webhook configurations are now stored in the project's `project-config.xml` as per [[the example file|Example-project-config.xml]].
 This is a technical detail about where the configuration is stored. If we just use TeamCity and manage all our settings from the UI, we can simply continue to configuring webhooks the same as before, and our existing webhooks should be migrated to the new format.
 
-```xml
-<project>
-    <project-extensions>
-        <extension id="id_532199049" type="tcWebHook">
-            <parameters>
-                <parameter name="webHookId" value="id_532199049"/>
-                <parameter name="url" value="http://localhost:58001/auth/200"/>
-                <parameter name="template" value="legacy-json"/>
-                <parameter name="enabled" value="true"/>
-                <parameter name="buildTypes" value="selectedProjectBuilds"/>
-                <parameter name="subProjectBuilds" value="true"/>
-                <parameter name="buildTypeIds" value="RootProjectId_TcWebHooks,RootProjectId_TcDummyDeb"/>
-                <parameter name="buildStarted" value="enabled"/>
-                <parameter name="changesLoaded" value="enabled"/>
-                <parameter name="buildInterrupted" value="enabled"/>
-                <parameter name="beforeBuildFinish" value="enabled"/>
-                <parameter name="buildSuccessful" value="enabled"/>
-                <parameter name="buildFailed" value="enabled"/>
-                <parameter name="responsibilityChanged" value="enabled"/>
-                <parameter name="triggerFilter_0_value" value="${branchDisplayName}"/>
-                <parameter name="triggerFilter_0_regex" value="^master$"/>
-                <parameter name="triggerFilter_0_enabled" value="true"/>
-                <parameter name="triggerFilter_1_value" value="${buildInternalTypeId}"/>
-                <parameter name="triggerFilter_1_regex" value="^bt\d$"/>
-                <parameter name="triggerFilter_1_enabled" value="true"/>
-                <parameter name="header_0_name" value="zxc"/>
-                <parameter name="header_0_value" value="zxczxczxcxzc"/>
-                <parameter name="parameter_0_name" value="color"/>
-                <parameter name="parameter_0_value" value="red"/>
-                <parameter name="parameter_0_secure" value="false"/>
-                <parameter name="parameter_0_includedInLegacyPayloads" value="true"/>
-                <parameter name="parameter_0_forceResolveTeamCityVariable" value="false"/>
-                <parameter name="parameter_0_templateEngine" value="STANDARD"/>
-                <parameter name="parameter_1_name" value="notify"/>
-                <parameter name="parameter_1_value" value="1"/>
-                <parameter name="parameter_1_secure" value="false"/>
-                <parameter name="parameter_1_includedInLegacyPayloads" value="true"/>
-                <parameter name="parameter_1_forceResolveTeamCityVariable" value="false"/>
-                <parameter name="parameter_1_templateEngine" value="STANDARD"/>
-                <parameter name="parameter_2_name" value="branchName"/>
-                <parameter name="parameter_2_value" value="${branchDisplayName}"/>
-                <parameter name="parameter_2_secure" value="false"/>
-                <parameter name="parameter_2_includedInLegacyPayloads" value="true"/>
-                <parameter name="parameter_2_forceResolveTeamCityVariable" value="true"/>
-                <parameter name="parameter_2_templateEngine" value="VELOCITY"/>
-                <parameter name="bearerToken" value="${test.thing1}"/>
-                <parameter name="authentication" value="bearer"/>
-            </parameters>
-        </extension>
-    </project-extensions>
-</project>
-```
+
 
 ### Managing WebHooks using the KotlinDSL
 If we're using a KotlinDSL to define our TeamCity project config, we can use the following in `settings.kts`.
