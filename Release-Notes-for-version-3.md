@@ -37,3 +37,53 @@ The migration tool does the following:
       - remove from WebHookPluginSettings internal map. 
    - Call persist on each project. This will remove the webhook from the previous settings file.
 6. Add a setting to config/internal.properties for `teamcity.plugin.tcWebHooks.pluginSettingsToProjectFeaturesMigation=completed`
+
+
+### Example Migration Report
+
+```log
+Starting PluginSettings To ProjectFeatures Migration at 2025-07-01_21-45-48
+----------------------------------------------------------------------------------------
+2025-07-01 21:45:48.919 : The following projects has been selected for migration: _Root, TcPlugins, TcPlugins_TestProjects
+
+
+2025-07-01 21:45:48.920 : Starting migration of project '_Root'. There are '3' webhooks to migrate
+2025-07-01 21:45:48.927 : Backed up existing plugin-settings.xml file in project '_Root'. Copied from '/data/teamcity_server/datadir/config/projects/_Root/pluginData/plugin-settings.xml' to '/data/teamcity_server/datadir/config/projects/_Root/pluginData/plugin-settings-2025-07-01_21-45-48.xml'
+2025-07-01 21:45:48.927 : Existing webhook IDs in ProjectFeatures: 
+2025-07-01 21:45:48.928 : Existing webhook IDs in ProjectSettingsManager: id_590012931, id_850041933, id_32319229
+2025-07-01 21:45:48.928 : Existing webhook IDs found in plugins-settings.xml file: id_590012931, id_850041933, id_32319229
+2025-07-01 21:45:48.946 : Copied webHook to ProjectFeatures. Id: 'id_590012931', Project: '_Root'
+2025-07-01 21:45:48.946 : Deleted webHook from PluginSettings. Id: 'id_590012931', Project: '_Root'
+2025-07-01 21:45:48.949 : Copied webHook to ProjectFeatures. Id: 'id_850041933', Project: '_Root'
+2025-07-01 21:45:48.949 : Deleted webHook from PluginSettings. Id: 'id_850041933', Project: '_Root'
+2025-07-01 21:45:49.041 : Copied webHook to ProjectFeatures. Id: 'id_32319229', Project: '_Root'
+2025-07-01 21:45:49.041 : Deleted webHook from PluginSettings. Id: 'id_32319229', Project: '_Root'
+
+
+2025-07-01 21:45:49.105 : Starting migration of project 'TcPlugins'. There are '3' webhooks to migrate
+2025-07-01 21:45:49.110 : Backed up existing plugin-settings.xml file in project 'TcPlugins'. Copied from '/data/teamcity_server/datadir/config/projects/TcPlugins/pluginData/plugin-settings.xml' to '/data/teamcity_server/datadir/config/projects/TcPlugins/pluginData/plugin-settings-2025-07-01_21-45-48.xml'
+2025-07-01 21:45:49.110 : Existing webhook IDs in ProjectFeatures: 
+2025-07-01 21:45:49.110 : Existing webhook IDs in ProjectSettingsManager: id_639824763, id_447619007, id_403428612
+2025-07-01 21:45:49.111 : Existing webhook IDs found in plugins-settings.xml file: id_639824763, id_447619007, id_403428612
+2025-07-01 21:45:49.113 : Copied webHook to ProjectFeatures. Id: 'id_639824763', Project: 'TcPlugins'
+2025-07-01 21:45:49.113 : Deleted webHook from PluginSettings. Id: 'id_639824763', Project: 'TcPlugins'
+2025-07-01 21:45:49.116 : Copied webHook to ProjectFeatures. Id: 'id_447619007', Project: 'TcPlugins'
+2025-07-01 21:45:49.116 : Deleted webHook from PluginSettings. Id: 'id_447619007', Project: 'TcPlugins'
+2025-07-01 21:45:49.120 : Copied webHook to ProjectFeatures. Id: 'id_403428612', Project: 'TcPlugins'
+2025-07-01 21:45:49.120 : Deleted webHook from PluginSettings. Id: 'id_403428612', Project: 'TcPlugins'
+
+
+2025-07-01 21:45:49.210 : Starting migration of project 'TcPlugins_TestProjects'. There are '2' webhooks to migrate
+2025-07-01 21:45:49.213 : Backed up existing plugin-settings.xml file in project 'TcPlugins_TestProjects'. Copied from '/data/teamcity_server/datadir/config/projects/TcPlugins_TestProjects/pluginData/plugin-settings.xml' to '/data/teamcity_server/datadir/config/projects/TcPlugins_TestProjects/pluginData/plugin-settings-2025-07-01_21-45-48.xml'
+2025-07-01 21:45:49.213 : Existing webhook IDs in ProjectFeatures: 
+2025-07-01 21:45:49.213 : Existing webhook IDs in ProjectSettingsManager: id_284671024, id_409020859
+2025-07-01 21:45:49.213 : Existing webhook IDs found in plugins-settings.xml file: id_284671024, id_409020859
+2025-07-01 21:45:49.214 : Copied webHook to ProjectFeatures. Id: 'id_284671024', Project: 'TcPlugins_TestProjects'
+2025-07-01 21:45:49.214 : Deleted webHook from PluginSettings. Id: 'id_284671024', Project: 'TcPlugins_TestProjects'
+2025-07-01 21:45:49.215 : Copied webHook to ProjectFeatures. Id: 'id_409020859', Project: 'TcPlugins_TestProjects'
+2025-07-01 21:45:49.215 : Deleted webHook from PluginSettings. Id: 'id_409020859', Project: 'TcPlugins_TestProjects'
+
+
+2025-07-01 21:45:49.276 : tcWebHooks PluginSettings to ProjectFeatures migration completed see '/data/teamcity_server/datadir/system/tcWebHooks-ProjectFeatures-migration-report-2025-07-01_21-45-48.txt' for a report.
+
+```
