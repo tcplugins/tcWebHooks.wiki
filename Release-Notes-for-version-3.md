@@ -14,7 +14,7 @@ The time has come to migrate to using ProjectFeatures. There are two main reason
 ### Goodbye `plugin-settings.xml`. Hello `project-config.xml`
 The webhooks node in the `plugin-settings.xml` file previously looked like the [[example webhook in plugin-settings.xml|Example-webhook-in-plugin‐settings.xml]]. 
 
-Since tcWebHooks 3.0.0, webhook configurations are now stored in the project's `project-config.xml` as per [[the example file|Example-project-config.xml]].
+Since tcWebHooks 3.0.0, webhook configurations are now stored in the project's `project-config.xml` as per [[the example file|Example-project‐config.xml]].
 This is a technical detail about where the configuration is stored. If we just use TeamCity and manage all our settings from the UI, we can simply continue to configuring webhooks the same as before, and our existing webhooks should be migrated to the new format.
 
 ### Managing WebHooks using the KotlinDSL
