@@ -1,5 +1,9 @@
 Prior to version 3, tcWebHooks were stored in `BuildServer/config/projects/_project_name_/pluginData/plugin-settings.xml`
 
+This example shows how the webhooks stored as Plugin Settings.
+- The [[Example-project-config.xml]] page shows the same webhook configured using the new Project Features format.
+- The [[Example-settings.kts]] page shows the same webhook configured using the tcWebHooks `KotlinDSL`.
+
 Inside this file is an XML element named `webhooks`. WebHooks were configured in there as per the following example.
 
 ```xml
