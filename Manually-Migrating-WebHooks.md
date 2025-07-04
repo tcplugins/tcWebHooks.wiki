@@ -18,7 +18,7 @@ Each webhook found in each of these files will need to be migrated to the `setti
 
 ![image](https://github.com/user-attachments/assets/7ee13c7f-f9d1-46fc-a53b-6660b35e1388)
 
-Once migrated, the `<webhooks> element can be removed from these files. If there is no other plugin configurations in these `plugin-settings.xml` file, they can be completely removed.
+Once migrated, the `<webhooks>` element can be removed from these files. If there is no other plugin configurations in these `plugin-settings.xml` file, they can be completely removed.
 
 ### Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is disabled.
 It is not possible for tcWebHooks to migrate webhooks into VCS automatically. The `settings.kts` file must be manually updated in the kotlin DSL format. Fortunately tcWebHooks can generate the KotlinDSL for these webhooks to ease the process of generating valid Kotlin configurations. 
