@@ -32,3 +32,15 @@ It is not possible for tcWebHooks to migrate webhooks into VCS automatically. Th
 The follow the directions on: 
 - [[Adding Configurations to settings.kts|Manually-Migrating-WebHooks#adding-configurations-to-settingskts]]
 - [[Removing old webhooks from plugin-settings.xml|Manually-Migrating-WebHooks#removing-old-webhooks-from-plugin-settingsxml]]
+
+#### Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled.
+Although it is possible to migrate settings, they changes are created as "diff" files in the repository as a set of 
+The `settings.kts` file must then be manually updated in the kotlin DSL format based on the input from the diff files. This is not very simple, and it's better to just generate the webhook configuration in Kotlin from the plugin settings.
+
+Fortunately tcWebHooks can generate the KotlinDSL for these webhooks to ease the process of generating valid Kotlin configurations. 
+1. The migration report generated on first run should contain example KotlinDSL configurations for existing webhooks. They are grouped together in the file for each project.
+2. Visiting `/webhooks/migration.html?project=MyProjectId` in TeamCity will display KotLin configurations for all webhooks found in `plugin-settings.xml`. Note: Replace `MyProjectId` with the project Id of the relevant TeamCity project.
+
+The follow the directions on: 
+- [[Adding Configurations to settings.kts|Manually-Migrating-WebHooks#adding-configurations-to-settingskts]]
+- [[Removing old webhooks from plugin-settings.xml|Manually-Migrating-WebHooks#removing-old-webhooks-from-plugin-settingsxml]]
