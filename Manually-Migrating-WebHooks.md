@@ -3,7 +3,7 @@ This page details the process of manually migrating webhooks. Typically, this is
 For most users, the webhooks will be migrated automatically the first time the v3 plugin starts. However, there are scenarios when this does not work.
 
 - [[Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is disabled.|Manually-Migrating-WebHooks#project-settings-are-stored-in-vcs-as-kotlin-allow-editing-project-settings-via-ui-is-disabled]]
-- Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled.
+- [[Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled.|Manually-Migrating-WebHooks#project-settings-are-stored-in-vcs-as-kotlin-allow-editing-project-settings-via-ui-is-enabled]]
 - Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled. I have a diff file.
 - Project Settings are stored in VCS as XML. Allow editing project settings via UI is disabled.
 - Project Settings are stored in VCS as XML. Allow editing project settings via UI is enabled.
