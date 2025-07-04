@@ -38,10 +38,11 @@ The migration tool does the following:
    - Call persist on each project. This will remove the webhook from the previous settings file.
 6. Add a setting to config/internal.properties for `teamcity.plugin.tcWebHooks.pluginSettingsToProjectFeaturesMigation=completed`
 
-The output from the migration process is written to a file in the BuildServer data folder in the `system` folder.
+A migration report is written in `DataDir/system/tcWebHooks-ProjectFeatures-migration-report-YYYY-MM-dd_HH-MM-SS.txt`. This file logs the migration process, which parts were successful, and example of manual edits that will need to be made.
+
+**It is expected that migration will be successful except for projects that store their configuration settings in VCS. For those projects, webhooks will need to be manually migrated and committed to the VCS.**
 
 ![image](https://github.com/user-attachments/assets/a74e7dc2-97df-4a71-a440-85b27dc6e2b8)
-
 
 #### Example Migration Report
 
@@ -89,5 +90,18 @@ Starting PluginSettings To ProjectFeatures Migration at 2025-07-01_21-45-48
 
 
 2025-07-01 21:45:49.276 : tcWebHooks PluginSettings to ProjectFeatures migration completed see '/data/teamcity_server/datadir/system/tcWebHooks-ProjectFeatures-migration-report-2025-07-01_21-45-48.txt' for a report.
-
 ```
+
+### Migration Status tab in TeamCity's Administration Page
+For administrators, a new tab has been added named `WebHooks Migration`. This page shows the migration status of every project. 
+
+![image](https://github.com/user-attachments/assets/1ce20290-f63d-4541-8dd2-cd1abf2166fc)
+
+
+### Per project Migration information
+Clicking into a project shows examples of any configurations that need to be manually updated. This project specific page should be able to be shared with your teams. They don't need administrator access to TeamCity, just `EDIT_PROJECT` permission on that specific project.
+Any existing webhooks read from `plugin-seetings.xml` are converted to the relevant format (KotlinDSL or ProjectFeatures XML) and displayed on the page. These will need to be copied into the VCS Settings repo and committed so that TeamCity can load them.
+
+Please see the [[Manually Migrating WebHooks|Manually+Migrating+WebHooks]] page for details on this process.
+
+![image](https://github.com/user-attachments/assets/69bbe2f5-36de-43a3-8154-66ffdedd0fd3)
