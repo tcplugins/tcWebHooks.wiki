@@ -34,8 +34,9 @@ The follow the directions on:
 - [[Removing old webhooks from plugin-settings.xml|Manually-Migrating-WebHooks#removing-old-webhooks-from-plugin-settingsxml]]
 
 #### Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled.
-Although it is possible to migrate settings, they changes are created as "diff" files in the repository as a set of 
-The `settings.kts` file must then be manually updated in the kotlin DSL format based on the input from the diff files. This is not very simple, and it's better to just generate the webhook configuration in Kotlin from the plugin settings.
+Although it is possible to migrate settings, the changes are created as "diff" files in the repository as a set of Name/Value pairs in a strange kotlin object.
+
+The `settings.kts` file must then be manually updated in the kotlin DSL format based on the input from the diff files. This is not very user friendly, and it's better to just generate the webhook configuration in Kotlin from the plugin settings.
 
 Fortunately tcWebHooks can generate the KotlinDSL for these webhooks to ease the process of generating valid Kotlin configurations. 
 1. The migration report generated on first run should contain example KotlinDSL configurations for existing webhooks. They are grouped together in the file for each project.
