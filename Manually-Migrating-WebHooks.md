@@ -10,9 +10,11 @@ For most users, the webhooks will be migrated automatically the first time the v
 - Project Settings are not stored in VCS. Some or all webhooks have vanished from the UI.
 - Project Settings are not stored in VCS. There are unexpected (ghost) webhooks showing in the UI.
 
-### Adding Configurations to `settings.kts`
+### Migration Process
 
-### Removing old webhooks from `plugin-settings.xml`
+#### Adding Configurations to `settings.kts`
+
+#### Removing old webhooks from `plugin-settings.xml`
 Within the repository, there will be `plugin-settings.xml` files for each project. There may be sub-projects within the same repository.
 Each webhook found in each of these files will need to be migrated to the `settings.kts`.
 
