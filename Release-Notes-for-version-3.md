@@ -1,3 +1,8 @@
+## New Features in tcWebHooks v3
+- Automatic Migration from old style (Plugin Settings) to new style (ProjectFeatures) (except for Settings stored in VCS)
+- KotlinDSL for configuration of webhooks from code (if you use it).
+- Logging entries in `teamcity-server.log` are now prefixed with `jetbrains.buildServer.SERVER.tcWebHooks`. This allows using [a log4j configuration](https://raw.githubusercontent.com/tcplugins/tcWebHooks/refs/heads/master/docs/debug-tcwebhooks.xml) that sets just tcWebHooks to DEBUG
+
 
 ## ProjectFeatures migration
 
