@@ -29,7 +29,16 @@ webHookConfiguration {
      * A simple way to guarantee this is to base the name on the current project, and use a number
      */
     webHookId = "RootProjectId_WebHook_01"
+
+    /*
+     * template refers to the ID of a template.
+     * The Template ID is at the top of the template page for viewing a template. 
+     */
     template = "legacy-json"
+
+    /*
+     * url is the web address of where to deliver the webhook POST request.
+     */
     url = "http://localhost:8111/webhooks/endpoint.html?vcs_test=1"
 }
 
