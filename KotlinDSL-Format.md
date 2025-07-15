@@ -21,7 +21,7 @@ project {
 ```
 
 ### Defining a WebHook
-The minimum attributes required are `url`, `template` and `webHookId`.
+The minimum attributes required are `webHookId` `template`, `url`, `buildTypes`, and `buildStates`.
 ```
 webHookConfiguration {
     /*
@@ -40,5 +40,17 @@ webHookConfiguration {
      * url is the web address of where to deliver the webhook POST request.
      */
     url = "http://localhost:8111/webhooks/endpoint.html?vcs_test=1"
+
+    /*
+     * builsTypes define which builds will trigger this webhook
+     * 
+     */
+    buildTypes = allProjectBuilds {
+        subProjectBuilds = true
+    }
+    buildStates {
+        buildAddedToQueue = true
+        buildRemovedFromQueue = true
+    }
 }
 
