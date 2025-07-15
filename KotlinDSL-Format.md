@@ -23,13 +23,13 @@ project {
 ### Defining a WebHook
 The minimum attributes required are `url`, `template` and `webHookId`.
 ```
-        webHookConfiguration {
-            /*
-             * webHookId must be unique across all of teamcity.
-             * A simple way to guarantee this is to base the name on the current project, and use a number
-             */
-            webHookId = "RootProjectId_WebHook_01"
-            template = "legacy-json"
-            url = "http://localhost:8111/webhooks/endpoint.html?vcs_test=1"
-        }
+webHookConfiguration {
+    /*
+     * webHookId must be unique across all of teamcity.
+     * A simple way to guarantee this is to base the name on the current project, and use a number
+     */
+    webHookId = "RootProjectId_WebHook_01"
+    template = "legacy-json"
+    url = "http://localhost:8111/webhooks/endpoint.html?vcs_test=1"
+}
 
