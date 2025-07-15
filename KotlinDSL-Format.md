@@ -1,0 +1,35 @@
+_Since tcWebHooks-3.0.0-alpha.1_
+
+Since 3.0.0, WebHooks are defined in TeamCity as ProjectFeatures. We define project features in TeamCity's Kotlin DSL inside our project's `settings.kts` file. Within this file we need to place them in the `features` block, which is in turn located within the `project` block.
+
+### Placement of WebHooks in `settings.kts`
+
+```kotlin
+// TeamCity Project definition
+project {
+    // Features are defined within a project
+    features {
+        // webhooks are defined as features.
+        webHookConfiguration {
+            // webhook definition
+        }
+        webHookConfiguration {
+            // a second webhook definition
+        }
+    }
+}
+```
+
+### Defining a WebHook
+The minimum attributes required are `url`, `template` and `webHookId`.
+```
+        webHookConfiguration {
+            /*
+             * webHookId must be unique across all of teamcity.
+             * A simple way to guarantee this is to base the name on the current project, and use a number
+             */
+            webHookId = "RootProjectId_WebHook_01"
+            template = "legacy-json"
+            url = "http://localhost:8111/webhooks/endpoint.html?vcs_test=1"
+        }
+
