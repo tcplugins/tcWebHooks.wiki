@@ -23,7 +23,8 @@ Since tcWebHooks 3.0.0, webhook configurations are now stored in the project's `
 This is a technical detail about where the configuration is stored. If we just use TeamCity and manage all our settings from the UI, we can simply continue to configuring webhooks the same as before, and our existing webhooks should be migrated to the new format.
 
 ### Managing WebHooks using the KotlinDSL
-If we're using a KotlinDSL to define our TeamCity project config, we can see the same webhook configured in the [[Example-settings.kts]] file.
+If we're using a KotlinDSL to define our TeamCity project config, we should also specify our WebHooks in [[the tcWebHooks KotlinDSL format|KotlinDSL-Format]].
+We can see the same webhook as above configured in the [[Example-settings.kts]] file.
 
 
 ### Conversion to using Project Features
