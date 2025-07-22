@@ -42,15 +42,21 @@ webHookConfiguration {
     url = "http://localhost:8111/webhooks/endpoint.html?vcs_test=1"
 
     /*
-     * builsTypes define which builds will trigger this webhook
+     * buildTypes define which builds will trigger this webhook
      * 
      */
     buildTypes = allProjectBuilds {
         subProjectBuilds = true
     }
+
+    /*
+     * buildStates define which stage(s) of the build lifecycle will trigger this webhook
+     */
     buildStates {
+        // one or more of the following:
         buildAddedToQueue = true
         buildRemovedFromQueue = true
+
     }
 }
 
