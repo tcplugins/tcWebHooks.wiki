@@ -28,7 +28,7 @@ webHookConfiguration {
      * webHookId must be unique across all of teamcity.
      * A simple way to guarantee this is to base the name on the current project, and use a number
      */
-    webHookId = "RootProjectId_WebHook_01"
+    webHookId = "MyProject_WebHook_01"
 
     /*
      * template refers to the ID of a template.
@@ -43,7 +43,7 @@ webHookConfiguration {
 
     /*
      * buildTypes define which builds will trigger this webhook
-     * 
+     * There are two functions that return a buildTypes object. They are 'allProjectBuilds' and 'selectedProjectBuilds'
      */
     buildTypes = allProjectBuilds {
         subProjectBuilds = true
@@ -51,12 +51,37 @@ webHookConfiguration {
 
     /*
      * buildStates define which stage(s) of the build lifecycle will trigger this webhook
+     * Specifying a buildState as false, or omitting it from config will prevent the state from 
      */
     buildStates {
         // one or more of the following:
         buildAddedToQueue = true
         buildRemovedFromQueue = true
+        buildAddedToQueue = true
+        buildRemovedFromQueue = true
+        buildStarted = true
+        changesLoaded = true
+        buildInterrupted = true
+        beforeBuildFinish = true
+        buildFinished = true	
+        buildSuccessful = true
+        buildFailed = true
+        buildFixed = true	
+        buildBroken = true
+        responsibilityChanged = true
+        buildPinned = true
+        buildUnpinned = true
+        testsMuted = true
+        testsUnmuted = true
+        serviceMessageReceived = true
+    }
 
+    /*
+     * 
+     */
+    authentication = bearer {
+        token = "new-bearer-token"
+        preemptive = true
     }
 }
 
