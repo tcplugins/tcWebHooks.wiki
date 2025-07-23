@@ -51,7 +51,8 @@ webHookConfiguration {
 
     /*
      * buildStates define which stage(s) of the build lifecycle will trigger this webhook
-     * Specifying a buildState as false, or omitting it from config will prevent the state from 
+     * Specifying a buildState as false, or omitting it from config will prevent the 
+     * webhook from sending for that state. 
      */
     buildStates {
         // one or more of the following:
@@ -63,7 +64,6 @@ webHookConfiguration {
         changesLoaded = true
         buildInterrupted = true
         beforeBuildFinish = true
-        buildFinished = true	
         buildSuccessful = true
         buildFailed = true
         buildFixed = true	
