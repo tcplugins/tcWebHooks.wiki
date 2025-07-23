@@ -4,7 +4,7 @@ For most users, the webhooks will be migrated automatically the first time the v
 
 - [[Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is disabled.|Manually-Migrating-WebHooks#project-settings-are-stored-in-vcs-as-kotlin-allow-editing-project-settings-via-ui-is-disabled]]
 - [[Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled.|Manually-Migrating-WebHooks#project-settings-are-stored-in-vcs-as-kotlin-allow-editing-project-settings-via-ui-is-enabled]]
-- Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled. I have a diff file.
+- [[Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled. I have a patch file.|Manually-Migrating-WebHooks#project-settings-are-stored-in-vcs-as-kotlin-allow-editing-project-settings-via-ui-is-enabled-i-have-a-patch-file]]
 - Project Settings are stored in VCS as XML. Allow editing project settings via UI is disabled.
 - Project Settings are stored in VCS as XML. Allow editing project settings via UI is enabled.
 - Project Settings are not stored in VCS. Some or all webhooks have vanished from the UI.
@@ -45,3 +45,5 @@ Fortunately tcWebHooks can generate the KotlinDSL for these webhooks to ease the
 The follow the directions on: 
 - [[Adding Configurations to settings.kts|Manually-Migrating-WebHooks#adding-configurations-to-settingskts]]
 - [[Removing old webhooks from plugin-settings.xml|Manually-Migrating-WebHooks#removing-old-webhooks-from-plugin-settingsxml]]
+
+#### Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled. I have a patch file.
