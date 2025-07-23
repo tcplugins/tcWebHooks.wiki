@@ -50,7 +50,7 @@ The follow the directions on:
 This means that webhook changes have been made in the UI and TeamCity has peristed those changes into a patch file because it doesn't know how to convert Project Features into the tcWebHooks KotlinDSL. This is a known shortcoming of the KotlinDSL format.
 
 Patch files are located inside a folder named `patches`. eg `.teamcity/patches/projects/_Self.kts`.
-A patch file looks like this:
+A simple patch file looks like this:
 ```
 package patches.projects
 
@@ -87,7 +87,7 @@ changeProject(DslContext.projectId) {
                 id = "PROJECT_EXT_15"
                 param("buildSuccessful", "enabled")
                 param("subProjectBuilds", "true")
-                param("template", "test01")
+                param("template", "microsoft-teams-2")
                 param("buildFailed", "enabled")
                 param("webHookId", "id_836712707")
                 param("buildTypes", "allProjectBuilds")
@@ -98,4 +98,11 @@ changeProject(DslContext.projectId) {
     }
 }
 ```
+Looking at the above patch file, we have two changes to apply.
+1. Delete the webhook with a `webHookId` of `SmallKotlinProject_WebHook_05`
+2. Add a new webhook with `url` of `http://localhost:8111/webhooks/endpoint.html?vcs_test=11`
+
+To delete a webhook, find the `webHookConfiguration` in `settings.kts` with the correct `webHookId` and remove the whole block.
+To add a webhook, the simplest way is to edit the webhook in the UI and copy the `Code` into `settings.kts`. We can see the Kotlin code after clicking `View as Code`. 
+<img width="1106" height="1114" alt="image" src="https://github.com/user-attachments/assets/a920eab3-6be4-49d2-9f80-63bedb582de4" />
 
