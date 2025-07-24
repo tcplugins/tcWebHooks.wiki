@@ -104,5 +104,6 @@ Looking at the above patch file, we have two changes to apply.
 
 To delete a webhook, find the `webHookConfiguration` in `settings.kts` with the correct `webHookId` and remove the whole block.
 To add a webhook, the simplest way is to edit the webhook in the UI and copy the `Code` into `settings.kts`. We can see the Kotlin code after clicking `View as Code`. 
-<img width="1106" height="1114" alt="image" src="https://github.com/user-attachments/assets/a920eab3-6be4-49d2-9f80-63bedb582de4" />
+<img width="561" height="631" alt="image" src="https://github.com/user-attachments/assets/11162461-74f2-4de4-9e50-1f32ca5e1c3c" />
+
 
