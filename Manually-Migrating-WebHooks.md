@@ -20,7 +20,7 @@ For details see:
 - [[Example-settings.kts]]
 
 #### Adding Configurations to `project-config.xml`
-WebHooks are stored as Project Features in the `project-config.xml`. This is just a Map (dictionary) of name/value pairs that define the attributes of a webhook. 
+WebHooks are stored as Project Features in the `project-config.xml`. This is an XML representation of a Map (dictionary) of name/value pairs that define the attributes of a webhook. 
 - [[Example-project‐config.xml]]
 
 See other items on this page for instructions on how to generate these XML elements. Writing them by hand is not easy.
