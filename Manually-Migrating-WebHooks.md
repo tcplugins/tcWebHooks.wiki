@@ -13,7 +13,7 @@ For most users, the webhooks will be migrated automatically the first time the v
 ### Migration Processes
 
 #### Adding Configurations to `settings.kts`
-Each webhook is declared using the `webHookConfiguration` function inside a `features` block inside the project's `settings.kts` file.
+Each webhook is declared using the `webHookConfiguration` function inside a `features` block in the project's `settings.kts` file.
 
 For details see:
 - [[KotlinDSL-Format]]
