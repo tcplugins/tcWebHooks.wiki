@@ -53,7 +53,10 @@ Looking at the above patch file, we have two changes to apply.
 1. Delete the webhook with a `webHookId` of `SmallKotlinProject_WebHook_05`
 2. Add a new webhook with `url` of `http://localhost:8111/webhooks/endpoint.html?vcs_test=11`
 
+### Deleting a webhook
 To delete a webhook, find the `webHookConfiguration` in `settings.kts` with the correct `webHookId` and remove the whole block.
+
+### Deleting a webhook
 To add a webhook, the simplest way is to edit the webhook in the UI and copy the `Code` into `settings.kts`. We can see the Kotlin code after clicking `View as Code`. 
-<img style="border: 1px solid #cccccc;" width="561" height="631" alt="image" src="https://github.com/user-attachments/assets/11162461-74f2-4de4-9e50-1f32ca5e1c3c" />
+<img width="561" height="631" alt="image" src="https://github.com/user-attachments/assets/11162461-74f2-4de4-9e50-1f32ca5e1c3c" />
 
