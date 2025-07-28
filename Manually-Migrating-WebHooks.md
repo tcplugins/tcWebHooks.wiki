@@ -5,7 +5,7 @@ For most users, the webhooks will be migrated automatically the first time the v
 - [[Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is disabled.|Manually-Migrating-WebHooks#project-settings-are-stored-in-vcs-as-kotlin-allow-editing-project-settings-via-ui-is-disabled]]
 - [[Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled.|Manually-Migrating-WebHooks#project-settings-are-stored-in-vcs-as-kotlin-allow-editing-project-settings-via-ui-is-enabled]]
 - [[Project Settings are stored in VCS as Kotlin. Allow editing project settings via UI is enabled. I have a patch file.|Manually-Migrating-WebHooks#project-settings-are-stored-in-vcs-as-kotlin-allow-editing-project-settings-via-ui-is-enabled-i-have-a-patch-file]]
-- Project Settings are stored in VCS as XML. Allow editing project settings via UI is disabled.
+- [[Project Settings are stored in VCS as XML. Allow editing project settings via UI is disabled.|Manually-Migrating-WebHooks#project-settings-are-stored-in-vcs-as-xml-allow-editing-project-settings-via-ui-is-disabled]]
 - Project Settings are stored in VCS as XML. Allow editing project settings via UI is enabled.
 - Project Settings are not stored in VCS. Some or all webhooks have vanished from the UI.
 - Project Settings are not stored in VCS. There are unexpected (ghost) webhooks showing in the UI.
@@ -13,6 +13,13 @@ For most users, the webhooks will be migrated automatically the first time the v
 ### Migration Processes
 
 #### Adding Configurations to `settings.kts`
+Each webhook is declared using the `webHookConfiguration` function inside a `features` block inside the project's `settings.kts` file.
+
+For details see:
+- [[KotlinDSL-Format]]
+- [[Example-settings.kts]]
+
+#### Adding Configurations to `project-config.xml`
 
 #### Removing old webhooks from `plugin-settings.xml`
 Within the repository, there will be `plugin-settings.xml` files for each project. There may be sub-projects within the same repository.
@@ -50,3 +57,12 @@ The follow the directions on:
 This means that webhook changes have been made in the UI and TeamCity has peristed those changes into a patch file because it doesn't know how to convert Project Features into the tcWebHooks KotlinDSL. This is a known shortcoming of the KotlinDSL format.
 
 For full details on migrating patch contents, please see [[Migrating webhooks from Kotlin Patch Files|Migrating-webhooks-from-Kotlin-Patch-Files]]
+
+#### Project Settings are stored in VCS as XML. Allow editing project settings via UI is disabled.
+It is not possible for tcWebHooks to migrate webhooks into VCS automatically. The `project-config.xml` file must be manually updated in in XML format. Fortunately tcWebHooks can generate the project features as XML for these webhooks to ease the process of generating valid XML configurations. 
+1. The migration report generated on first run should contain example XML configurations for existing webhooks. They are grouped together in the file for each project.
+2. Visiting `/webhooks/migration.html?project=MyProjectId` in TeamCity will display XML configurations for all webhooks found in `plugin-settings.xml`. Note: Replace `MyProjectId` with the project Id of the relevant TeamCity project.
+
+The follow the directions on: 
+- [[Adding Configurations to project-config.xml|Manually-Migrating-WebHooks#adding-configurations-to-project-configxml]]
+- [[Removing old webhooks from plugin-settings.xml|Manually-Migrating-WebHooks#removing-old-webhooks-from-plugin-settingsxml]]
