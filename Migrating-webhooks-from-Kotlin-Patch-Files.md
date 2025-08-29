@@ -1,5 +1,9 @@
 When a webhook is edited (adding, updated, delete) and the project is stored as KotlinDSL, TeamCity will persist those changes into a patch file because it doesn't know how to convert Project Features into the tcWebHooks KotlinDSL. 
 
+
+| Warning: Patch files are hard to comprehend. Migration of simple patch files by hand might be possible. However, it is recommended to view the webhooks as Kotlin code, and copy those and then delete the patch entry.|
+|-|
+
 Patch files are located inside a folder named `patches`. eg `.teamcity/patches/projects/_Self.kts`.
 A simple patch file looks like this:
 ```
