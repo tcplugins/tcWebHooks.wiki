@@ -1,4 +1,6 @@
-When a webhook is edited (adding, updated, delete) and the project is stored as KotlinDSL, TeamCity will persist those changes into a patch file because it doesn't know how to convert Project Features into the tcWebHooks KotlinDSL. 
+When a webhook is edited (added, updated, deleted) and the project is stored as KotlinDSL, TeamCity will persist the differences in a patch file because it doesn't know how to convert Project Features into the tcWebHooks KotlinDSL. 
+
+Over time the project will have some webhook configuration in `settings.kts`, and any changes made in the UI will be stored in the patch files. This will become unmanageable. Wherever possible try to avoid making changes to WebHooks in the UI.
 
 
 | Warning: Patch files are hard to comprehend. Migration of simple patch files by hand might be possible. However, it is recommended to view the webhooks as Kotlin code, and copy those and then delete the patch entry.|
@@ -59,6 +61,8 @@ Looking at the above patch file, we have two changes to apply.
 
 ### Deleting a webhook
 To delete a webhook, find the `webHookConfiguration` in `settings.kts` with the correct `webHookId` and remove the whole block.
+Also look in the patch files and check if a matching record exists.
+If the webhookConfiguration is not in the `settings.kts` file, then it will probably exist in the patch file only. 
 
 ### Adding a webhook
 To add a webhook, the simplest way is to edit the webhook in the UI and copy the `Code` into `settings.kts`. We can see the Kotlin code after clicking `View as Code`. 
