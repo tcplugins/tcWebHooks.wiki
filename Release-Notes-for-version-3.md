@@ -48,15 +48,6 @@ A migration report is written in `DataDir/system/tcWebHooks-ProjectFeatures-migr
 
 **It is expected that migration will be successful except for projects that store their configuration settings in VCS. For those projects, webhooks will need to be manually migrated and committed to the VCS.**
 
-#### Migration Admin Tab
-In the Administration area of TeamCity, a new item is created named `WebHook Migration`. 
-This page shows status information relating to the migration(s).
-
-![image](https://github.com/user-attachments/assets/94d6b565-5bfd-49a6-b736-7117417b799a)
-
-All projects are listed and colour coded to indicate if further action is required.
-Clicking on a report will show the output from the migration process.
-
 #### Example Migration Report
 
 ```log
@@ -108,7 +99,10 @@ Starting PluginSettings To ProjectFeatures Migration at 2025-07-01_21-45-48
 ### Migration Status tab in TeamCity's Administration Page
 For administrators, a new tab has been added named `WebHooks Migration`. This page shows the migration status of every project. 
 
-![image](https://github.com/user-attachments/assets/1ce20290-f63d-4541-8dd2-cd1abf2166fc)
+![image](https://github.com/user-attachments/assets/94d6b565-5bfd-49a6-b736-7117417b799a)
+
+All projects are listed and colour coded to indicate if further action is required.
+Clicking on a report will show the output from the migration process.
 
 
 ### Per project Migration information
