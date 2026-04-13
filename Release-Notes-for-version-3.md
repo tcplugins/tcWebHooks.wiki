@@ -52,7 +52,7 @@ A migration report is written in `DataDir/system/tcWebHooks-ProjectFeatures-migr
 In the Administration area of TeamCity, a new item is created named `WebHook Migration`. 
 This page shows status information relating to the migration(s).
 
-<img width="1277" height="971" alt="image" src="https://github.com/user-attachments/assets/94d6b565-5bfd-49a6-b736-7117417b799a" />
+![image]("https://github.com/user-attachments/assets/94d6b565-5bfd-49a6-b736-7117417b799a")
 
 All projects are listed and colour coded to indicate if further action is required.
 Clicking on a report will show the output from the migration process.
